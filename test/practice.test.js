@@ -93,3 +93,20 @@ test('the installed Claude workflow leaves ordinary issues to the specialist sel
   assert.match(specialist, /!github\.event\.issue\.pull_request &&/);
   assert.equal(route(comment('@claude role:evaluator\nCheck the evidence')).role, 'evaluator');
 });
+
+test('an assessment accepts a public target or a withheld one without granting work', () => {
+  const form = fs.readFileSync('.github/ISSUE_TEMPLATE/engagement.yml', 'utf8');
+  const target = form.split('  - type: ').find(block => block.includes('id: target\n'));
+  assert.match(target, /label: Repository or project/);
+  assert.doesNotMatch(target, /required: true/);
+  assert.match(form, /issue is public/i);
+  const before = '### Work type\nengagement\n### Primary area\nresearch\n';
+  const after = '### What would a better week look like?\nFewer revisions\n### Work key\nunknown';
+  for (const section of ['', '### Repository or project\n_No response_\n',
+    '### Repository or project\nhttps://github.com/example/sample\n']) {
+    const item = {body: before + section + after, labels: []};
+    assert.deepEqual(intake(item), ['type:engagement', 'area:research', 'state:intake']);
+    assert.equal(facts(item).key, null);
+    assert.deepEqual(facts(item).assets, []);
+  }
+});

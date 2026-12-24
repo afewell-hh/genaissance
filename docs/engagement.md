@@ -6,7 +6,7 @@ The client should get a better result with less coordination work. Start with a 
 
 Ask the owner what they last had to explain twice, reverse or verify personally. Walk one recent success and one failure from request to actual use. Read the target's entry points, current plan, open and closed issues, PR reviews, automation, deployed artifacts and incident records within approved access. Compare the stated process with what happened. Record unknowns.
 
-Return a short assessment in the [engagement issue](https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml).
+Use the [decision brief](assessment.md) to reply on the existing engagement issue. The [two examples](cases/assessment.md) show when to suggest a check and when to wait.
 
 - Who uses the result and what must they be able to do? Which existing behavior must survive?
 - Where does time or quality disappear? Give one linked example, one alternative explanation and the observation that separates them.
