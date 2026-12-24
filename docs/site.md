@@ -1,0 +1,27 @@
+# Maintaining the Genaissance website
+
+The [GitHub Pages site](https://afewell-hh.github.io/genaissance/) serves the static contents of [site/](../site/). It uses project-relative URLs, local fonts and no analytics. Visitors can read the content with JavaScript disabled. Role selection and copying questions run in the browser. Only the visitor can submit a request, on GitHub's public issue form. Keep client material off the site.
+
+## Change and verify
+
+Work from a scoped issue and a PR. Keep the eight choices aligned with [the role contracts](agents/roles.json), check the destination of each field note and preserve the public disclosure before intake.
+
+Run `node --test` and `git diff --check`. Serve the static directory locally, for example with `python3 -m http.server 8000 --bind 127.0.0.1 --directory site`. Inspect the rendered desktop and mobile layouts. Follow the links, open and close the navigation with a keyboard, select each role, and check the question copied. Confirm the assessment leads to the public notice and the correct form. Do not submit a dummy public request.
+
+## Publish a reviewed revision
+
+Pages uses [GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). After release authorization and review, compare the approved tree with the merge on main. In the [publication workflow](https://github.com/afewell-hh/genaissance/actions/workflows/pages.yml) choose main and enter the approved full merge SHA. The job checks the selected ref and SHA, runs the tests, then uploads only the site directory. The SHA check guards against selecting the wrong version. The issue record holds the owner's authorization.
+
+Confirm the deployment revision and URL. Compare served files with the approved tree, inspect the live page and record the outcome on the issue. For rollback, restore the prior site through a reviewed revert and dispatch the workflow with the approved new main SHA. Merging alone does not publish a new version.
+
+## Assets
+
+- The original identity mark and line icons are SVGs. The hero is [site/portrait.webp](../site/portrait.webp), generated with the built-in imagegen tool and encoded as WebP for the site.
+- Newsreader and DM Sans are served locally from the Latin variable fonts in `@fontsource-variable/newsreader` and `@fontsource-variable/dm-sans` version 5.3.1. Retain the [Newsreader license](../site/fonts/newsreader-LICENSE.txt) and [DM Sans license](../site/fonts/dm-sans-LICENSE.txt).
+
+<details>
+<summary>Original illustration prompt</summary>
+
+Create a striking standalone editorial illustration for Genaissance, a Renaissance-inspired AI practice. Square composition, full bleed, no words or lettering. On a plain matte nearly black ink ground (#101110), a single beautifully sculpted classical Roman marble head and neck in left-facing three-quarter profile, masculine with tousled carved curls, a calm intelligent expression and downturned eyes. Large, centered, complete silhouette, all hair visible, dark fade at the base of the neck, no pedestal. An extraordinarily detailed antique copperplate engraving in warm ivory ink, visible delicate hatched contours and stippling with rich dramatic shadow, bright highlights from upper left. A few precise hairline burnt-orange elliptical orbital paths at different inclinations sweep in front of and behind the head with several small solid vermilion-orange circular nodes. Understated technical construction marks, tiny crosses, fine dotted arcs like a vintage astronomical instrument. Let the rightmost curls gently dissolve into a subtle field of tiny stippled particles. Refined, restrained museum-quality print, exquisite tactile detail. High contrast. All the way around the outside leave 8 percent quiet black margin for seamless integration. No text, numbers, borders, logos, body, clothing, glowing neon, robots, machinery, scenery or UI.
+
+</details>
