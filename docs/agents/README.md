@@ -28,7 +28,11 @@ Using the linked dated observations, identify one unsupported improvement claim 
 
 Only the eight role names above are recognized. No implicit default, nested calls or hosted builder. Openings, assignments, edits, PR comments and schedules cannot dispatch this workflow. A shared login cannot establish human authorization. Keep approval and actual implementation separate. The workflow restricts several tools. Treat instructions as process controls and inspect effective app access before enabling it. Do not give untrusted material or confidential client content to a hosted session.
 
-Use independent Codex PR review where installed and authorized, or a fresh local review session. This repository does not configure a separate PR bot.
+## Pull request reviews
+
+Codex automatic PR review is configured separately from these Actions. Check the actual review or response for the current revision. If there is no independent result, record that gap.
+
+For an additional Claude review, the owner can start a new open PR conversation comment, inline comment or review body with `@claude ` followed by a question. Use the mention at the beginning with a space before the question. Keep specialist role commands on issues. The [PR workflow](../../.github/workflows/claude.yml) ignores ordinary issues, role requests, quoted mentions later in a message and workflow reruns. Review never grants merge authority.
 
 ## Connect Claude once, if desired
 

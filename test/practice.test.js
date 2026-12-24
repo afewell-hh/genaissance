@@ -80,3 +80,16 @@ test('form choices match the label vocabulary and setup has no API fallback', ()
   assert.match(workflow,/github.run_attempt == 1/);
   assert.match(workflow,/steps.access.outputs.connected == 'true'/);
 });
+
+test('the installed Claude workflow leaves ordinary issues to the specialist selector', () => {
+  const pr = fs.readFileSync('.github/workflows/claude.yml','utf8');
+  const gate = pr.split('    if:')[1].split('    runs-on:')[0].replace(/\s+/g, ' ');
+  // issue_comment covers both Issues and PR conversations.
+  assert.doesNotMatch(pr, /^  issues:/m);
+  assert.match(gate, /github\.event_name == 'issue_comment' && github\.event\.issue\.pull_request &&/);
+  assert.match(gate, /github\.actor == github\.repository_owner && github\.run_attempt == 1 &&/);
+  assert.match(gate, /!startsWith\(github\.event\.comment\.body \|\| github\.event\.review\.body, '@claude role:'\)/);
+  const specialist = fs.readFileSync('.github/workflows/specialist.yml','utf8');
+  assert.match(specialist, /!github\.event\.issue\.pull_request &&/);
+  assert.equal(route(comment('@claude role:evaluator\nCheck the evidence')).role, 'evaluator');
+});
