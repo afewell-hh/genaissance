@@ -4,6 +4,12 @@
 
 [Start here · engagement register](https://github.com/afewell-hh/genaissance/issues/1) · [Request an assessment](https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml) · [Record work or a finding](https://github.com/afewell-hh/genaissance/issues/new?template=work.yml) · [Review queue](https://github.com/afewell-hh/genaissance/actions/workflows/queue.yml)
 
+## Bring one decision
+
+[Request an assessment](https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml) with a recent example and what you want a user to be able to do. The issue is public. A general description is enough if the repository is private.
+
+You'll get a [short decision brief](docs/assessment.md) in the issue. It names the evidence, the least expensive useful next step, who can take it and what would change the recommendation. [Compare two worked examples](docs/cases/assessment.md) involving a pricing calculator and a handoff between teams.
+
 ## What would you like to improve?
 
 | Problem | First move | Evidence that matters |
@@ -24,6 +30,6 @@
 
 ## Running this practice
 
-Start each session with [AGENTS.md](AGENTS.md) and [the operating agreement](CONTRIBUTING.md). Local Codex coordinates. [Specialists](docs/agents/README.md) have different questions, inputs and tests. GitHub Actions classifies new issues, flags conflicts and surfaces follow-ups each week. An owner can explicitly request a Claude specialist once the subscription is connected. No model runs on a timer.
+Start each session with [AGENTS.md](AGENTS.md) and [the operating agreement](CONTRIBUTING.md). Local Codex coordinates. [Specialists](docs/agents/README.md) have different questions, inputs and tests. GitHub Actions classifies new issues, flags conflicts and surfaces follow-ups each week. The owner can request one Claude specialist for a specific question. No model runs on a timer.
 
 The [first engagement](https://github.com/afewell-hh/genaissance/issues/2) applies the process here. GitHub issues hold the current work. Git holds the reusable method, examples and optional automation. No controller installation is required.

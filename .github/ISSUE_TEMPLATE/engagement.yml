@@ -5,7 +5,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Search for a related engagement first. Share only approved evidence. The lead will scope the work with you. Submitting a request does not start any agent or authorize client changes.
+        This issue is public. Search for related work first. Use only approved public information.
+        Omit sensitive names, private links, credentials and logs. A generic description is fine.
+        A request starts intake only. It grants no access, agent dispatch or client changes.
+        [See two sample assessments](https://github.com/afewell-hh/genaissance/blob/main/docs/cases/assessment.md)
   - type: dropdown
     id: kind
     attributes:
@@ -21,23 +24,29 @@ body:
       options: [practice, delivery, research, governance, automation]
     validations:
       required: true
+  - type: input
+    id: target
+    attributes:
+      label: Repository or project
+      description: A public repository URL or a safe description of the project and who uses it. Leave blank if sharing is restricted.
+      placeholder: "Example — Research team maintaining a public cost calculator"
   - type: textarea
     id: outcome
     attributes:
       label: What would a better week look like?
-      description: Name the team, intended user and one decision or outcome.
+      description: What is one decision a user needs to make or one task they should be able to finish?
     validations:
       required: true
   - type: textarea
     id: example
     attributes:
       label: Recent example and baseline
-      description: What took too long or went wrong? What already works? Include a shareable issue or evidence link if available.
+      description: Give one recent example, what already works and what you had to correct. Link a public issue or the instructions your team follows if safe.
   - type: textarea
     id: boundaries
     attributes:
       label: Access and limits
-      description: Who decides? What may we inspect? What must stay unchanged? Include budgets and outstanding holds if known.
+      description: Who owns the decision? What evidence is approved for review? What must stay unchanged? Include any limits on cost, contact or retries.
   - type: input
     id: key
     attributes:
