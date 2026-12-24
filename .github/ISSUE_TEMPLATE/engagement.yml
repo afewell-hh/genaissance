@@ -1,0 +1,51 @@
+name: Request an assessment
+description: Start from one outcome you would like to improve. No special terminology needed.
+title: "[Assessment] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search for a related engagement first. Share only approved evidence. The lead will scope the work with you. Submitting a request does not start any agent or authorize client changes.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Work type
+      options: [engagement]
+      default: 0
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary area
+      options: [practice, delivery, research, governance, automation]
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a better week look like?
+      description: Name the team, intended user and one decision or outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Recent example and baseline
+      description: What took too long or went wrong? What already works? Include a shareable issue or evidence link if available.
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Access and limits
+      description: Who decides? What may we inspect? What must stay unchanged? Include budgets and outstanding holds if known.
+  - type: input
+    id: key
+    attributes:
+      label: Work key
+      description: Stable subject for related work. The lead can assign it at intake.
+      value: unknown
+  - type: input
+    id: review
+    attributes:
+      label: Next review
+      description: Optional check-in date (YYYY-MM-DD). The lead confirms this at triage.

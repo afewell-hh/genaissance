@@ -1,0 +1,5 @@
+{
+  "type": ["engagement", "experiment", "finding", "incident", "coordination", "implementation"],
+  "area": ["practice", "delivery", "research", "governance", "automation"],
+  "state": ["intake", "ready", "active", "review", "blocked", "done"]
+}
