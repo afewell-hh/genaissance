@@ -2,7 +2,7 @@
 
 **A consultancy for teams that build with AI agents on GitHub.** We work with a repository's owners to find where delivery breaks down, try one change on real work and measure whether it helped. The lasting deliverable is a team that can run and improve its own way of working.
 
-[Start here · engagement register](https://github.com/afewell-hh/genaissance/issues/1) · [Request an assessment](https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml) · [Record work or a finding](https://github.com/afewell-hh/genaissance/issues/new?template=work.yml) · [Review queue](https://github.com/afewell-hh/genaissance/actions/workflows/queue.yml)
+[Visit the website](https://afewell-hh.github.io/genaissance/) · [Engagement register](https://github.com/afewell-hh/genaissance/issues/1) · [Request an assessment](https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml) · [Record work or a finding](https://github.com/afewell-hh/genaissance/issues/new?template=work.yml) · [Review queue](https://github.com/afewell-hh/genaissance/actions/workflows/queue.yml)
 
 ## Bring one decision
 
@@ -26,7 +26,7 @@ You'll get a [short decision brief](docs/assessment.md) in the issue. It names t
 3. **Pilot on real work.** Use the team's own issues, tools and release rules. Keep the client in charge of adoption.
 4. **Follow up.** Compare outcomes, revisit at the next milestone and record what to keep, change or retire. Record failures as carefully as wins.
 
-[Engagement playbook](docs/engagement.md) · [Field evidence and method changes](docs/learning.md) · [NeoCloud Economics case](docs/cases/neocloud.md) · [Where BAW fits](docs/origins.md)
+[Engagement playbook](docs/engagement.md) · [Field evidence and method changes](docs/learning.md) · [NeoCloud Economics case](docs/cases/neocloud.md) · [Where BAW fits](docs/origins.md) · [Website guide](docs/site.md)
 
 ## Running this practice
 
