@@ -1,19 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#ff764a">
-<path transform="rotate(0 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(22.5 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(45 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(67.5 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(90 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(112.5 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(135 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(157.5 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(180 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(202.5 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(225 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(247.5 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(270 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(292.5 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(315 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<path transform="rotate(337.5 24 24)" d="M22.5 16 21.7 2H26.3L25.5 16Z"/>
-<circle cx="24" cy="24" r="3.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Genaissance cameo</title>
+  <g transform="rotate(-21 50 57)">
+    <ellipse cx="50" cy="57" rx="50" ry="15" fill="none" stroke="#ff794d" stroke-width="4"/>
+    <circle cx="97" cy="51.88" r="5" fill="#ff794d"/>
+  </g>
+  <path fill="#f4efe4" d="
+    M27 30 C20 22 26 14 36 14 Q40 5 51 9 Q61 3 68 11
+    Q81 10 82 21 Q91 26 85 37 Q89 48 80 50 Q81 58 70 59
+    Q63 74 76 82 L36 94 Q47 83 42 71 L32 73 Q26 74 27 66
+    L25 63 L29 60 L23 59 L24 54 L17 53 Q15 52 17 49 L26 37 Z"/>
+  <path fill="#0d0e0c" d="
+    M26 37 Q35 31 45 36 L31 44 L34 38 Z
+    M25 28 Q38 30 45 17 Q45 28 55 28 Q54 33 57 34
+    Q64 28 68 37 Q61 32 58 44 L53 49 Q54 34 44 29 L42 25 Q35 34 25 28 Z
+    M50 17 Q64 7 73 25 Q61 17 55 23 Z
+    M71 32 Q83 39 66 49 Q74 40 71 32 Z"/>
+  <g transform="rotate(-21 50 57)" stroke="#0d0e0c" fill="none">
+    <path d="M16 68 A50 15 0 0 0 93 64.65" stroke-width="9"/>
+    <path d="M0 57 A50 15 0 0 0 100 57" stroke="#ff794d" stroke-width="4.3"/>
+    <circle cx="59" cy="71.75" r="6.8" stroke-width="2.7" fill="#ff794d"/>
+  </g>
 </svg>
