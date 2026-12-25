@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e0c">
+  <title>How the method travels — Genaissance</title>
+  <meta name="description" content="Where does the current plan live? Who may change the work? Which version did the reviewer see? Follow those questions through our GitHub setup and a team working without Git.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="index.html" aria-label="Genaissance" title="Genaissance — a new Renaissance driven by generative AI"><img alt="" src="mark.svg" width="38" height="38"><span><span class="genai">Gen<span>AI</span></span>ssance</span></a>
+    <nav aria-label="Field guide">
+      <a href="practice.html">Practice</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="tools.html" aria-current="page">Tools</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="wrap opener">
+      <p class="eyebrow">Field guide &nbsp; / &nbsp; 03 &nbsp; Tools</p>
+      <h1>Different tools.<br><em>The same decisions.</em></h1>
+      <p class="lead">Where does the current plan live? Who may change the work? Which version did the reviewer see? Follow those questions through our GitHub setup and a team working without Git.</p>
+    </div>
+    <div class="paper">
+      <div class="wrap reading">
+        <nav aria-label="On this page">
+          <p class="eyebrow">In this chapter</p>
+          <a href="#origins"><span>01</span>What came from BAW</a>
+          <a href="#mapping"><span>02</span>Translate the responsibilities</a>
+          <a href="#github"><span>03</span>Walk through our implementation</a>
+          <a href="#routing"><span>04</span>One request, two workflows</a>
+          <a href="#teams"><span>05</span>Cross a team boundary</a>
+        </nav>
+        <div class="essay">
+          <section id="origins">
+            <h2>What came from BAW</h2>
+            <p>Bounded Agent Workflow (BAW) grew around a recurring difficulty. A returning agent could read a persuasive account of progress and still have the wrong version, an expired assignment or no evidence that anyone had used the result.</p>
+            <p>The <a href="https://github.com/afewell-hh/bounded-agent-workflow/blob/d01e3a14d108035911ba41efde22627ea8431684/workflow/protocol.md">execution protocol</a> separates permission to work from evidence of success. The <a href="https://github.com/afewell-hh/bounded-agent-workflow/blob/d01e3a14d108035911ba41efde22627ea8431684/workflow/repository-coordination.md">coordination guide</a> gives newcomers a route from a project index to one current plan. Both ideas fit a small team working by hand.</p>
+            <p>Start by asking a newcomer to find the next decision without a conversation recap. If they find three plans, agree which one governs and link to it from the others. If they find the plan but cannot tell which export was reviewed, fix the version record first. Each failure calls for a different change.</p>
+          </section>
+          <section id="mapping">
+            <h2>Translate the responsibilities</h2>
+            <p>Here is our implementation alongside an illustrative reporting team using a work queue and a versioned document library. The right-hand example is a proposed adaptation. We have not measured it against the left.</p>
+            <table class="mapping">
+              <caption>Where a fresh reader would look</caption>
+              <thead><tr><th scope="col">Decision</th><th scope="col">Our GitHub setup</th><th scope="col">Reporting team</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">What’s next?</th><td>Register links to the current plan issue.</td><td>Team queue links to one change request.</td></tr>
+                <tr><th scope="row">Who may edit?</th><td>Lead records a writer, branch, files and limits.</td><td>Report owner assigns one editor a working copy.</td></tr>
+                <tr><th scope="row">What passed?</th><td>Review names the commit, inputs and check results.</td><td>Analyst signs off on a specific export and source edition.</td></tr>
+                <tr><th scope="row">What’s live?</th><td>Compare the deployed site with the approved revision.</td><td>Open the recipient’s delivered copy and check the edition.</td></tr>
+              </tbody>
+            </table>
+            <p>With another code host, a merge request or a numbered changeset can identify the work. With an orchestrator, a run ID can point to the execution record. If a rerun reads today’s data, also preserve yesterday’s input version. Otherwise a successor cannot reproduce the decision.</p>
+          </section>
+          <section id="github">
+            <h2>Walk through our implementation</h2>
+            <p>We use GitHub because work, discussion, revisions and automated checks can link directly to one another. You can follow this path in our public records.</p>
+            <ol>
+              <li><strong>Find the work.</strong> The <a href="https://github.com/afewell-hh/genaissance/issues/1">register</a> orders engagements. The lead checks open and closed work for the same outcome and shared files. A new issue gets a type, area and state. The <a href="https://github.com/afewell-hh/genaissance/blob/4e4d685/.github/workflows/queue.yml">queue</a> highlights possible overlaps and due reviews. The lead resolves them.</li>
+              <li><strong>Claim a limited assignment.</strong> In the plan, record the base revision, writer, permitted changes, excluded effects, expected result and stop condition. Reconcile that claim against actual changes already in progress. Assign a second writer only when their work and inputs can be separated.</li>
+              <li><strong>Ask a specific question.</strong> Our <a href="https://github.com/afewell-hh/genaissance/blob/4e4d685/docs/agents/README.md">specialist guide</a> defines eight advisory roles. A deliberate new comment from the owner account on an open issue can select one Claude role. A planner can identify work to drop. That answer conveys no permission to edit or publish.</li>
+              <li><strong>Check the change.</strong> A writer proposes a revision in a pull request. We use a separately configured Codex review and inspect the actual response against the revision. The lead checks findings against the original evidence. A later edit can invalidate an earlier review.</li>
+              <li><strong>Check delivery.</strong> Our <a href="https://github.com/afewell-hh/genaissance/blob/4e4d685/docs/site.md">publication procedure</a> separates merge from release. After the owner authorizes publication, we compare served files with the approved version and exercise the visitor’s path. Record failures and the next owner in the plan.</li>
+            </ol>
+          </section>
+          <section id="routing">
+            <h2>One request, two workflows</h2>
+            <p>On 24 December 2026 we found that a general assistant workflow and our specialist workflow could both react to the same issue comment. We <a href="https://github.com/afewell-hh/genaissance/pull/6">separated their triggers</a> before the first live specialist request. We had identified a risk of duplicate work. We had no evidence of a duplicate bill.</p>
+            <aside>
+              <h3>What actually ran</h3>
+              <p>One <a href="https://github.com/afewell-hh/genaissance/issues/3#issuecomment-8044325220">evaluator request</a> produced <a href="https://github.com/afewell-hh/genaissance/issues/3#issuecomment-8044333184">one reply</a>. The specialist workflow took 64 seconds from creation to completion. The pull request workflow skipped the request. The reply itself triggered no further assistant work.</p>
+              <p>The <a href="https://github.com/afewell-hh/genaissance/issues/5#issuecomment-8044362266">verification record</a> covers one live issue request. We simulated the explicit pull request route. Model usage was unknown. We learned which path ran, with no comparison of team productivity.</p>
+            </aside>
+            <p>When adapting this elsewhere, try a valid request, an ordinary comment, an edit and the assistant’s own reply. Decide in advance which should cause work. Inspect both the event history and the delivered answer. A successful workflow can still skip the step you cared about.</p>
+          </section>
+          <section id="teams">
+            <h2>Cross a team boundary</h2>
+            <p>Suppose the reporting team needs a refund date from a separate data team. Agree on a request identifier, the source edition, an example row, who can accept the request and where to reply. Keep sensitive records in the approved system. The shared reference is enough to join the two histories.</p>
+            <p>Separate sending, acknowledgement and acceptance. If the data team has yet to acknowledge the request, a successful send tells us nothing about their capacity or consent. If they deliver a field, the reporting team still needs to show that the February refund appears in the final export.</p>
+            <p>Change one step, preserve the previous route and check the next real handoff. Where the existing process already answers these questions, leave it in place.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <a class="wrap onward" href="index.html#assessment"><span class="eyebrow">Up next</span>Bring us one decision <span aria-hidden="true">↗</span></a>
+  </main>
+  <footer class="wrap"><a href="index.html">Genaissance home</a><a href="index.html#assessment">Request an assessment</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

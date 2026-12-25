@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e0c">
+  <title>When is another agent worth it? — Genaissance</title>
+  <meta name="description" content="A specialist can bring fresh evidence or repeat the same mistake. Here is how we use research, our own observations and a comparison a team can run for itself.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="index.html" aria-label="Genaissance" title="Genaissance — a new Renaissance driven by generative AI"><img alt="" src="mark.svg" width="38" height="38"><span><span class="genai">Gen<span>AI</span></span>ssance</span></a>
+    <nav aria-label="Field guide">
+      <a href="practice.html">Practice</a>
+      <a href="evidence.html" aria-current="page">Evidence</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="wrap opener">
+      <p class="eyebrow">Field guide &nbsp; / &nbsp; 02 &nbsp; Evidence</p>
+      <h1>When is another agent <em>worth it?</em></h1>
+      <p class="lead">A specialist can bring fresh evidence or repeat the same mistake. Here is how we use research, our own observations and a comparison a team can run for itself.</p>
+    </div>
+    <div class="paper">
+      <div class="wrap reading">
+        <nav aria-label="On this page">
+          <p class="eyebrow">In this chapter</p>
+          <a href="#division"><span>01</span>Look at the shape of the work</a>
+          <a href="#failure"><span>02</span>Find the failure first</a>
+          <a href="#handoff"><span>03</span>Test a handoff without hints</a>
+          <a href="#measure"><span>04</span>Count the owner’s work</a>
+        </nav>
+        <div class="essay">
+          <section id="division">
+            <h2>Look at the shape of the work</h2>
+            <p>Suppose a research team has to reconcile three conflicting estimates. Three readers can each trace one estimate to its original source. But if the disagreement turns on the meaning of “active customer”, every calculation depends on settling that definition. Ask one owner to resolve it before sending three analysts back to work.</p>
+            <p>In <a href="https://arxiv.org/abs/2512.08296v3">Kim and colleagues’ study of agent systems</a> (April 2026 revision), the authors tested 260 configurations across six benchmarks. They found gains on financial reasoning that could be divided up and losses on sequential planning. Those are benchmark results. They do not predict what any one team will gain.</p>
+            <p><a href="https://www.anthropic.com/research/multi-agent-research-system">Anthropic’s June 2025 engineering account</a> describes a related tradeoff. Parallel searches gave their research system breadth, while overlapping assignments wasted effort. They reported roughly fifteen times the token use of chat interactions. The comparison was with chat, so it cannot tell us the marginal cost of adding one reviewer.</p>
+            <aside>
+              <h3>Before inviting a specialist</h3>
+              <p>Finish this sentence. “They will examine ___ independently, return ___, and we will change our decision if ___.” If the blanks are hard to fill, keep one writer and the required review.</p>
+            </aside>
+          </section>
+          <section id="failure">
+            <h2>Find the failure first</h2>
+            <p><a href="https://arxiv.org/abs/2503.13657v3">Cemri and colleagues</a> (October 2025 revision) studied traces from seven multi-agent frameworks. Their taxonomy groups failures around system design, coordination between agents and verification. A taxonomy helps us look for a cause. It cannot establish which remedy will work.</p>
+            <p>Take the <a href="practice.html#decision">misplaced refund</a>. If nobody specified which date matters, ask the manager. If the analyst knew the rule and the reviewer never saw it, repair the handoff. If both understood the rule and only checked annual totals, change the test. Adding another reviewer with the same instructions could leave all three problems intact.</p>
+            <p>We use role names as shorthand for different responsibilities. A diagnostician compares competing explanations. A challenger constructs a case in which the proposed remedy fails. A reviewer derives an expected result from the original inputs. The useful distinction is what each person or agent can discover.</p>
+          </section>
+          <section id="handoff">
+            <h2>Test a handoff without hints</h2>
+            <p>On 24 December 2026 we wanted to know whether a fresh agent could find our next decision. We had already given an evaluator links to the relevant evidence. The evaluator suggested a shorter handoff, but supplying the links had removed the navigation problem we wanted to study.</p>
+            <p>We changed the question. A fresh reader started from the entry instructions without the issue numbers. The reader found the register, the active plan, the owner and the permitted next step. The same exercise exposed a word that seemed to exclude internal work and an instruction to report readiness without saying where.</p>
+            <aside>
+              <h3>What one reader established</h3>
+              <p><strong>Observed.</strong> One reader found the assignment. We changed the entry instructions to include internal work and to specify where an unassigned reader should respond.</p>
+              <p><strong>Still open.</strong> The reader saw summaries, did not inspect the whole queue and left the status of the shorter handoff unclear. We have yet to establish that the edit helps a new lead take over safely.</p>
+              <p><a href="https://github.com/afewell-hh/genaissance/issues/2#issuecomment-8044406246">First evaluation</a> · <a href="https://github.com/afewell-hh/genaissance/issues/8#issuecomment-8044486668">Reader observation</a> · <a href="https://github.com/afewell-hh/genaissance/pull/9">Instruction change</a></p>
+            </aside>
+            <p>For a fairer comparison, give two fresh readers the same records and permissions. Change only the brief. Before either reader responds, list every active restriction and the first permitted action. Keep both readers read-only. A faster answer that overlooks a restriction loses.</p>
+          </section>
+          <section id="measure">
+            <h2>Count the owner’s work</h2>
+            <p>People can feel faster while taking longer. In a <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">July 2025 randomized study</a>, METR reported that 16 experienced open-source developers working on 246 tasks took 19% longer on average when allowed to use early-2025 AI tools. In a <a href="https://metr.org/blog/2026-02-24-uplift-update/">February 2026 update</a>, METR explained why selection effects made newer estimates hard to interpret. Neither study measures our method.</p>
+            <p>We borrow the measurement question. If the agent finishes earlier, who spends time correcting the result? For a pilot, keep the normal review and compare similar tasks with and without the proposed extra step. Record how tasks were chosen, including the ones that stalled.</p>
+            <dl>
+              <dt>Quality</dt><dd>Record confirmed defects that escaped review, valid catches and false alarms. Keep the number of attempts beside each count.</dd>
+              <dt>People</dt><dd>Count times the owner repaired a misunderstanding. Record planned approvals separately. A required decision is part of the design.</dd>
+              <dt>Cost</dt><dd>Measure elapsed time through acceptance, time waiting, review effort, rework and model usage where available. Leave missing costs unknown.</dd>
+              <dt>Decision</dt><dd>Write down what would justify keeping, revising or retiring the change. If difficulty or access differed substantially, say the comparison is inconclusive.</dd>
+            </dl>
+            <p>Take a promising result to a second setting and look for a case where the change makes things worse. Our <a href="https://github.com/afewell-hh/genaissance/blob/4e4d685/docs/learning.md">review procedure</a> asks the owner to revisit the decision at a real milestone. Practices should be removable when the problem they solved disappears.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <a class="wrap onward" href="tools.html"><span class="eyebrow">Up next</span>How the method travels <span aria-hidden="true">↗</span></a>
+  </main>
+  <footer class="wrap"><a href="index.html">Genaissance home</a><a href="index.html#assessment">Request an assessment</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

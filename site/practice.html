@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e0c">
+  <title>A review that catches the error — Genaissance</title>
+  <meta name="description" content="A refund crosses a month boundary. Two agents agree on the annual figure and both miss the error. Follow a worked example of how we design an assignment, review the result and hand it on.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="index.html" aria-label="Genaissance" title="Genaissance — a new Renaissance driven by generative AI"><img alt="" src="mark.svg" width="38" height="38"><span><span class="genai">Gen<span>AI</span></span>ssance</span></a>
+    <nav aria-label="Field guide">
+      <a href="practice.html" aria-current="page">Practice</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="wrap opener">
+      <p class="eyebrow">Field guide &nbsp; / &nbsp; 01 &nbsp; Practice</p>
+      <h1>The total is right.<br><em>Is the report?</em></h1>
+      <p class="lead">A refund crosses a month boundary. Two agents agree on the annual figure and both miss the error. Follow a worked example of how we design an assignment, review the result and hand it on.</p>
+    </div>
+    <div class="paper">
+      <div class="wrap reading">
+        <nav aria-label="On this page">
+          <p class="eyebrow">In this chapter</p>
+          <a href="#decision"><span>01</span>Start with the decision</a>
+          <a href="#plan"><span>02</span>Choose the next test</a>
+          <a href="#limits"><span>03</span>Give autonomy a boundary</a>
+          <a href="#review"><span>04</span>Change what the reviewer sees</a>
+          <a href="#handover"><span>05</span>Leave a usable handoff</a>
+        </nav>
+        <div class="essay">
+          <section id="decision">
+            <h2>Start with the decision</h2>
+            <p>Imagine a regional manager using monthly sales to decide which stores need attention. A store sells $120 of goods on 31 January. It refunds $30 on 2 February. The manager wants returns counted in the month the money went back to the customer.</p>
+            <p>The agent building the report groups every transaction by the original sale date. Its reviewer checks the net amount against the payments ledger. The two agree to the cent.</p>
+            <table>
+              <caption>Illustration · one sale, one refund, no other activity</caption>
+              <thead><tr><th scope="col">Report</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Year</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Delivered</th><td>$90</td><td>$0</td><td>$90</td></tr>
+                <tr><th scope="row">Required</th><td>$120</td><td>−$30</td><td>$90</td></tr>
+              </tbody>
+            </table>
+            <p>The annual check throws away the very distinction the manager needs. Checking every store’s annual total would repeat that mistake at greater cost. A single refund straddling two months tells us more.</p>
+            <p>Another team might reasonably attribute returns to the original sale. Ask which decision the report serves before changing the calculation. That choice belongs to the person accountable for the report.</p>
+          </section>
+          <section id="plan">
+            <h2>Choose the next test</h2>
+            <p>Compare the failure with a sale and refund in the same month. Both date rules give $90 there. That explains how a suite of passing examples could hide the problem. Keep a same-month case to catch regressions and add the case that makes the rules disagree.</p>
+            <p>Now inspect the source. If the refund date never reached the reporting system, changing the grouping code cannot fix the report. If the date is present, follow it through the calculation and the exported file. The first place the date changes determines who should work next.</p>
+            <aside>
+              <h3>The working plan</h3>
+              <dl>
+                <dt>Outcome</dt><dd>The manager can locate the refund in February in the file they actually use.</dd>
+                <dt>Next check</dt><dd>The analyst traces both dates in a read-only copy. A missing date goes back to the data owner.</dd>
+                <dt>Scope</dt><dd>One writer may change the report in a test copy. Keep the ledger, published reports and other stores untouched.</dd>
+                <dt>Deferred</dt><dd>Dashboard redesign and a general date library. Neither explains this failure.</dd>
+              </dl>
+            </aside>
+            <p>Keep the plan where the team already looks for work. Update it when the evidence changes the next action. If a second attempt stalls at the same point, ask a fresh reader to challenge the diagnosis before building more tools.</p>
+          </section>
+          <section id="limits">
+            <h2>Give autonomy a boundary</h2>
+            <p>Waiting for a manager to approve every edit is expensive. So is learning after the fact that a routine fix rewrote last quarter’s figures. A standing delegation can cover ordinary corrections in a test copy while the manager retains the decision to republish.</p>
+            <p>Three limits often get confused. Here is how each would change the analyst’s next move.</p>
+            <dl>
+              <dt>Progress target</dt><dd>Check in this afternoon. If the report still fails, show where the date disappeared and revise the plan. A late estimate alone says little about the quality of the work.</dd>
+              <dt>Run safeguard</dt><dd>Give a stalled export a generous timeout. If it expires, inspect any partial output and check whether the job is still running before deciding how to recover.</dd>
+              <dt>Hard allowance</dt><dd>Suppose the owner permits one extract from the live ledger. Once used, the next shift has zero left. Reuse the approved copy or ask the owner for a new decision.</dd>
+            </dl>
+            <p>The <a href="https://github.com/afewell-hh/bounded-agent-workflow/blob/d01e3a14d108035911ba41efde22627ea8431684/workflow/planning.md">BAW planning guide</a> separates these controls because they address different risks. Enforce consequential restrictions through the permissions and runtime controls available to the team. An instruction alone cannot prevent a write.</p>
+          </section>
+          <section id="review">
+            <h2>Change what the reviewer sees</h2>
+            <p>Give the reviewer the dated transactions and the manager’s rule first. Ask them to write down the two monthly amounts and name an error the annual total would miss. Then show the proposed export with its exact revision. The reviewer can now compare a prediction with a result.</p>
+            <p>If both agents used the same grouping function to compute their answers, they could share the same mistake. Here the reviewer can do the arithmetic by hand. Save a third specialist for a genuine uncertainty, such as two departments applying different return policies.</p>
+            <p>Automate the repeatable part once the rule is settled. Build a check that reads the exported rows and compares them with the two amounts written down in advance. Deliberately move the refund back to January in a test copy. If the check still passes, fix the check before trusting it on more stores.</p>
+          <p>Finally, open the exported file in the manager’s normal workflow. A corrected preview can still feed an old export template. Record which version was tested and what remains unverified. The owner decides whether to publish or restore the previous edition.</p>
+          </section>
+          <section id="handover">
+            <h2>Leave a usable handoff</h2>
+            <p>A successor should be able to say what they can safely do next even if the conversation disappears. Try reading this example with the writer’s explanation removed.</p>
+            <aside>
+              <h3>Illustrative handoff · before release</h3>
+              <dl>
+                <dt>State</dt><dd>Test export 18 uses the refund date. Managers still receive edition 17. The writer has finished editing.</dd>
+                <dt>Limits</dt><dd>The one live extract is spent. The manager owns publication. Keep edition 17 available for rollback.</dd>
+                <dt>Evidence</dt><dd>The reviewer reproduced $120 and −$30 in export 18 and $90 in the same-month check. The scheduled delivery path remains untested.</dd>
+                <dt>Next action</dt><dd>The reporting lead may inspect the next scheduled test output against export 18 and record the result in the plan. Stop if the input revision differs.</dd>
+              </dl>
+            </aside>
+            <p>This short format is a <a href="https://github.com/afewell-hh/genaissance/blob/4e4d685/docs/handoff.md">proposal we are testing</a>. Keep required handoff records and compare the brief with them. If a new lead would take another extract or release the report, the brief has failed a more important test than brevity.</p>
+            <p>At the next reporting cycle, check whether the manager still has to correct the figures, how long review took and whether any other month changed unexpectedly. Keep the cheaper procedure if it catches the same errors with the same safeguards.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <a class="wrap onward" href="evidence.html"><span class="eyebrow">Up next</span>When is another agent worth it? <span aria-hidden="true">↗</span></a>
+  </main>
+  <footer class="wrap"><a href="index.html">Genaissance home</a><a href="index.html#assessment">Request an assessment</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

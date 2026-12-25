@@ -1,0 +1,55 @@
+header nav [aria-current] {color: var(--accent); border-bottom: 1px solid}
+.opener {padding-block: clamp(55px,6vw,94px)}
+.opener h1 {text-wrap: balance; max-width: 21ch; font-size: clamp(54px,7vw,101px); margin-bottom: 20px}
+.opener .lead {max-width: 60ch}
+.paper {background: var(--paper); color: #232420; --accent: #a63b16; --line: #cec8bb}
+.paper :focus-visible {outline-color: var(--accent)}
+.reading {display: grid; grid-template-columns: minmax(220px, 26%) minmax(0, 64ch); gap: 9%; align-items: start; font-size: clamp(17px,1.4vw,20px); line-height: 1.7; padding-block: clamp(52px,6vw,90px)}
+.reading nav {position: sticky; top: 40px; display: block; color: inherit}
+.reading nav p {margin-bottom: 22px}
+.reading nav a {display: flex; gap: 14px; padding-block: 15px; border-top: 1px solid var(--line)}
+.reading nav span {font: 13px/1.9 var(--mono); color: var(--accent)}
+.essay section {scroll-margin-top: 24px}
+.essay section + section {margin-top: 54px; padding-top: 52px; border-top: 1px solid var(--line)}
+.essay h2 {font-size: clamp(38px,3.5vw,52px); margin: 0 0 22px; text-wrap: balance}
+.essay a {color: var(--accent); text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px}
+.essay a:hover {text-decoration-thickness: 2px}
+.essay p + p, .essay li + li {margin-top: 1em}
+.essay aside {margin-block: 32px; padding: clamp(20px,3vw,38px); border-top: 2px solid var(--accent); background: #ebe4d6; font-size: .94em}
+.essay h3 {font-size: 1.8em; margin-bottom: 18px}
+.essay ol {padding-left: 1.4em}
+.essay li {padding-left: .4em}
+.essay li::marker {color: var(--accent); font-family: var(--mono); font-size: .8em}
+.essay dl {margin-block: 1.4em}
+.essay aside dl {margin-bottom: 0}
+.essay dt {font-weight: 700; margin-top: 1em}
+.essay dd {margin: .15em 0 0}
+table {width: 100%; border-collapse: collapse; margin-block: 32px; font-size: .92em; line-height: 1.45; font-variant-numeric: tabular-nums}
+caption {text-align: left; font-size: .92em; margin-bottom: 14px; color: var(--accent)}
+th, td {padding: 14px 4px; text-align: right; vertical-align: top; border-block: 1px solid var(--line)}
+th:first-child, .mapping :is(th, td) {text-align: left}
+.mapping {font-size: .85em; table-layout: fixed; overflow-wrap: anywhere}
+.mapping th:first-child {width: 24%}
+.mapping :is(th, td) {padding-inline: 0 .8em}
+.onward {display: block; padding-block: 52px; font: 400 clamp(30px,4vw,54px)/1.1 var(--serif); letter-spacing: -.03em}
+.onward:hover, .onward span {color: var(--accent)}
+.onward .eyebrow {margin-bottom: 20px}
+footer {border-top: 1px solid var(--line)}
+footer a:first-child {margin-right: auto}
+@media(max-width: 900px), (max-height: 530px) {
+  .reading {display: block; max-width: 65ch}
+  .reading nav {position: static; margin-bottom: 42px; padding: 0; font-size: 16px}
+  .reading nav a {padding-block: 10px}
+}
+@media(max-width: 700px) {
+  header {padding-top: 18px}
+  .opener h1 {font-size: clamp(41px,10vw,62px); line-height: 1.05}
+  .reading {padding-block: 36px}
+  .essay section + section {margin-top: 36px; padding-top: 36px}
+  .mapping {font-size: 14px}
+  .mapping :is(th, td) {padding-inline-end: 5px}
+  .mapping th:first-child {width: 26%}
+  table {font-size: 14px}
+  th, td {padding-inline: 2px}
+  footer a:first-child {width: 100%}
+}

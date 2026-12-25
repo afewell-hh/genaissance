@@ -1,6 +1,12 @@
 # Maintaining the Genaissance website
 
-The [GitHub Pages site](https://afewell-hh.github.io/genaissance/) serves the static contents of [site/](../site/). It uses project-relative URLs, local fonts and no analytics. Visitors can read the content with JavaScript disabled. Role selection and copying questions run in the browser. Only the visitor can submit a request, on GitHub's public issue form. Keep client material off the site.
+The [GitHub Pages site](https://genaissance.ai/) serves the static contents of [site/](../site/). It uses project-relative URLs, local fonts and no analytics. Visitors can read the content with JavaScript disabled. Role selection and copying questions run in the browser. Only the visitor can submit a request, on GitHub's public issue form. Keep client material off the site.
+
+## Field guide
+
+Keep the homepage focused on the decisions a team faces. Link to [Practice](../site/practice.html) for the worked example, [Evidence](../site/evidence.html) for research and observations, and [Tools](../site/tools.html) for our GitHub implementation and an illustrative alternative. Each chapter is static HTML. Check the chapter navigation, local contents, citations and return to assessment with scripts disabled.
+
+Keep illustrative cases separate from measured outcomes. Date local observations, link to the decision record, and identify what a check could establish. Revisit research in context before carrying a finding over to new tools or settings. Check the documented workflow against the pinned revision when updating the example.
 
 ## Change and verify
 
