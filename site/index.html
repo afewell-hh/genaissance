@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0e0c">
   <title>Genaissance — AI agent workflow consulting</title>
-  <meta name="description" content="Genaissance helps teams design, test and improve how AI agents work together on GitHub. Explore specialist roles, field notes and a repository assessment.">
+  <meta name="description" content="Genaissance helps teams decide what to delegate to AI agents, where to keep human judgment and how to tell whether the work is improving.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -23,16 +23,16 @@
     <nav id="nav" aria-label="Primary">
       <a href="#approach">Approach</a>
       <a href="#specialists">Specialists</a>
-      <a href="#field-notes">Field notes</a>
-      <a class="repo" href="https://github.com/afewell-hh/genaissance"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56V20.6c-3.26.7-3.94-1.38-3.94-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.05-.72.08-.7.08-.7 1.17.09 1.79 1.2 1.79 1.2 1.04 1.8 2.74 1.28 3.41.98.1-.75.41-1.27.74-1.56-2.59-.29-5.31-1.29-5.31-5.76 0-1.27.45-2.31 1.2-3.13-.13-.29-.52-1.48.11-3.09 0 0 .98-.31 3.21 1.19a11.12 11.12 0 0 1 5.83 0c2.23-1.5 3.21-1.19 3.21-1.19.64 1.61.24 2.8.12 3.09.74.82 1.19 1.86 1.19 3.13 0 4.48-2.73 5.46-5.33 5.75.42.37.79 1.07.79 2.16v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="#field-notes">Evidence</a>
+      <a class="guide-link" href="practice.html">Field guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="headline">
       <div class="intro">
-        <p class="eyebrow">GitHub workflow consulting</p>
+        <p class="eyebrow">AI workflow consulting</p>
         <h1 id="headline">AI agents that<br>work <em>together.</em></h1>
-        <p class="lead">We help teams design, test, and improve how AI agents collaborate on GitHub, from the first issue to the final review.</p>
+        <p class="lead">We help teams decide what to delegate to AI agents, where human judgment matters, and how to tell whether the work is getting better.</p>
         <div class="actions"><a class="cta" href="#assessment">Request an assessment <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#approach" class="text-link">How it works <svg aria-hidden="true"><use href="#down"/></svg></a></div>
       </div>
       <div class="art"><img src="portrait.webp" alt="" width="1254" height="1254" fetchpriority="high"></div>
@@ -44,25 +44,36 @@
           <article>
             <svg aria-hidden="true" viewBox="0 0 60 60"><circle cx="26" cy="26" r="19"/><circle cx="26" cy="26" r="12"/><circle cx="26" cy="26" r="5"/><path d="m40 40 15 15M26 2v11M2 26h11"/><circle class="dot" cx="26" cy="26" r="3"/></svg>
             <h3>Diagnose</h3>
-            <p>We follow one real task through your repository to find where work stalls or gets repeated.</p>
+            <p>We trace a success and a setback from request to result. Where did someone have to explain the same thing twice?</p>
           </article>
           <article>
             <svg aria-hidden="true" viewBox="0 0 60 60"><path d="M4 30h10c12 0 10-19 22-19h18M14 30c12 0 10 19 22 19h18M23 30h31"/><circle class="dot" cx="5" cy="30" r="3"/><circle cx="54" cy="11" r="4"/><circle cx="54" cy="30" r="4"/><circle cx="54" cy="49" r="4"/></svg>
             <h3>Design</h3>
-            <p>We build a small change around your team’s tools, permissions, and review process.</p>
+            <p>We try one change in the tools you already use. Each agent gets a question, a limit on what it can change and a clear stopping point.</p>
           </article>
           <article>
             <svg aria-hidden="true" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" stroke-dasharray="2 4"/><circle cx="30" cy="30" r="17"/><path d="m21 30 6 6 13-14"/><circle class="dot" cx="47" cy="13" r="3"/></svg>
             <h3>Verify</h3>
-            <p>We compare results against your usual workflow, including defects, rework, and time spent guiding agents.</p>
+            <p>We check the result in use and count defects, rework and time spent guiding agents. We revisit the change when the work shifts.</p>
           </article>
         </div>
+      </div>
+    </section>
+    <section class="feature wrap" aria-labelledby="example-title">
+      <div>
+        <p class="eyebrow">Inside the practice</p>
+        <h2 id="example-title">The total is right.<br><em>Is the report?</em></h2>
+      </div>
+      <div>
+        <p class="desc">An agent moves a refund to the wrong month. The annual total still balances. A second agent checks the same total and agrees.</p>
+        <p class="desc">One question would catch the mistake. Follow this example to see how we choose that question, turn it into a test and decide who can release the result.</p>
+        <a class="text-link" href="practice.html">Follow the example <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
     <section id="specialists" class="specialists" aria-labelledby="roles-title">
       <div class="wrap">
         <p class="eyebrow">The specialists</p>
-        <h2 id="roles-title">Who should take <em>the next issue?</em></h2>
+        <h2 id="roles-title">Whose judgment <em>do you need?</em></h2>
         <p class="desc">Start with one writer and an independent reviewer. Bring in another perspective when there’s a specific question to resolve.</p>
         <div class="chooser">
           <div class="role-list" hidden>
@@ -79,7 +90,7 @@
             <article id="role-0" aria-labelledby="title-0">
               <p class="role-label">Diagnostician</p>
               <h3 id="title-0">Where did the work stall?</h3>
-              <p>Trace a delayed outcome from the first issue to the last review. Look for a second explanation before assigning more work.</p>
+              <p>Trace a delayed outcome from the request to the last review. Look for a second explanation before assigning more work.</p>
               <blockquote>Compare a delayed change with one that shipped. Which step accounts for the difference, and what evidence would disprove your explanation?</blockquote>
               <button type="button" class="copy" hidden>Copy question</button>
             </article>
@@ -128,32 +139,33 @@
             <article id="role-7" aria-labelledby="title-7">
               <p class="role-label">Editor</p>
               <h3 id="title-7">Could a new lead take over?</h3>
-              <p>Follow the repository instructions as a newcomer. Report the first place where ownership or the next action becomes unclear.</p>
-              <blockquote>Start with the repository’s agent instructions. Find the next permitted action and its owner. Where did you have to guess?</blockquote>
+              <p>Follow the team’s instructions as a newcomer. Report the first place where ownership or the next action becomes unclear.</p>
+              <blockquote>Start with the team’s entry point. Find the next permitted action and its owner. Where did you have to guess?</blockquote>
               <button type="button" class="copy" hidden>Copy question</button>
             </article>
             <span class="result" role="status"></span>
           </div>
         </div>
-        <a class="text-link" href="https://github.com/afewell-hh/genaissance/blob/main/docs/agents/README.md">Read the specialist guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="text-link" href="evidence.html#division">When is another agent worth it? <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
     <section id="field-notes" class="notes wrap" aria-labelledby="notes-title">
-      <p class="eyebrow">Field notes</p>
-      <h2 id="notes-title">What we’ve <em>learned.</em></h2>
-      <a class="note" href="https://github.com/afewell-hh/genaissance/issues/8#issuecomment-8044486668"><span>Onboarding</span><h3>Can a fresh agent find the next decision?</h3><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <a class="note" href="https://github.com/afewell-hh/genaissance/issues/5#issuecomment-8044362266"><span>Automation</span><h3>One request, two workflows. Which one should run?</h3><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <a class="note" href="https://github.com/afewell-hh/genaissance/blob/main/docs/handoff.md"><span>Practice guide</span><h3>Four things an incoming lead needs to know</h3><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p class="eyebrow">Evidence &amp; field notes</p>
+      <h2 id="notes-title">How we <em>learn.</em></h2>
+      <p class="desc">We developed these practices through years of hands-on work with AI agents, including the Bounded Agent Workflow project. We compare what we see in our own work with published research and keep track of what remains untested.</p>
+      <a class="note" href="evidence.html"><span>Research</span><h3>When does adding an agent make work harder?</h3><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="note" href="evidence.html#handoff"><span>Observation</span><h3>Can a fresh agent find the next decision?</h3><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="note" href="tools.html"><span>Implementation</span><h3>How does the method travel between tools?</h3><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </section>
     <section class="contact" id="assessment" aria-labelledby="contact-title">
       <div class="wrap">
         <div>
-          <p class="eyebrow">Repository assessment</p>
+          <p class="eyebrow">Workflow assessment</p>
           <h2 id="contact-title">Bring us <em>one decision.</em></h2>
           <p>Tell us where your team gets stuck. We’ll recommend one change, how to test it, and when to stop.</p>
         </div>
         <div>
-          <a class="cta" aria-describedby="public" href="https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml">Start on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="cta" aria-describedby="public" href="https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml">Open a public request <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <p class="notice" id="public">GitHub issues are public. Use a general description and leave out private links, credentials, and client details.</p>
           <a class="text-link" href="https://github.com/afewell-hh/genaissance/blob/main/docs/assessment.md">Preview the decision brief <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>

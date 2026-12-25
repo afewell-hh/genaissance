@@ -6,23 +6,39 @@ const path = require('node:path');
 const roles = require('../docs/agents/roles.json');
 const root = path.resolve(__dirname, '../site');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
-const attrs = name => [...html.matchAll(new RegExp('\\b' + name + '="([^"]+)"', 'g'))].map(match => match[1]);
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const attrs = (name, source = html) => [...source.matchAll(new RegExp('\\b' + name + '="([^"]+)"', 'g'))].map(match => match[1]);
 
-test('the project subpath resolves local assets, controls and fragment links', () => {
-  const ids = attrs('id');
-  assert.equal(new Set(ids).size, ids.length);
-  const targets = [...attrs('href'), ...attrs('src'), ...attrs('aria-controls').map(id => '#' + id),
-    ...attrs('aria-labelledby').map(id => '#' + id), ...attrs('aria-describedby').map(id => '#' + id),
-    ...[...css.matchAll(/url\("([^"]+)"\)/g)].map(match => match[1])];
-  for (const target of targets) {
-    if (target.startsWith('#')) assert.ok(ids.includes(target.slice(1)), target);
-    else if (target.startsWith('https://')) assert.ok(target.startsWith('https://github.com/afewell-hh/genaissance'), target);
-    else {
-      const asset = path.resolve(root, target);
-      assert.ok(asset.startsWith(root + path.sep), target);
-      assert.ok(fs.statSync(asset).isFile(), target);
+test('the project subpath resolves assets, controls and links across the field guide', () => {
+  const files = fs.readdirSync(root);
+  const pages = files.filter(f => f.endsWith('.html'));
+  const allowedSources = new Set([
+    'https://arxiv.org/abs/2512.08296v3',
+    'https://arxiv.org/abs/2503.13657v3',
+    'https://www.anthropic.com/research/multi-agent-research-system',
+    'https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/',
+    'https://metr.org/blog/2026-02-24-uplift-update/'
+  ]);
+  for (const file of files.filter(f => /\.(html|css)$/.test(f))) {
+    const source = read(file);
+    const ids = attrs('id', source);
+    assert.equal(new Set(ids).size, ids.length, file);
+    const targets = [...attrs('href', source), ...attrs('src', source),
+      ...['aria-controls', 'aria-labelledby', 'aria-describedby']
+        .flatMap(key => attrs(key, source)).map(id => '#' + id),
+      ...[...source.matchAll(/url\("([^"]+)"\)/g)].map(match => match[1])];
+    for (const target of targets) {
+      if (allowedSources.has(target) || /^https:\/\/github\.com\/afewell-hh\/(genaissance|bounded-agent-workflow)(\/|$)/.test(target)) continue;
+      const [name, fragment] = target.split('#');
+      const asset = path.resolve(root, name || file);
+      assert.ok(asset.startsWith(root + path.sep) && fs.statSync(asset).isFile(), target);
+      if (fragment) assert.ok(attrs('id', read(name || file)).includes(fragment), target);
     }
+  }
+  for (const chapter of ['practice.html', 'evidence.html', 'tools.html']) {
+    assert.ok(pages.includes(chapter) && attrs('href').includes(chapter));
+    assert.match(read(chapter), /href="index.html#assessment"/);
+    assert.doesNotMatch(read(chapter), /<(form|script)\b/i);
   }
   for (const file of fs.readdirSync(root, {recursive: true})) {
     assert.ok(!fs.lstatSync(path.join(root, file)).isSymbolicLink(), file);
