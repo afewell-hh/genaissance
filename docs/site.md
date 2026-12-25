@@ -22,7 +22,7 @@ Confirm the deployment revision and URL. Compare served files with the approved 
 
 ## Assets
 
-- The original identity mark and line icons are SVGs. The hero is [site/portrait.webp](../site/portrait.webp), generated with the built-in imagegen tool and encoded as WebP for the site.
+- Use the [cameo](../site/mark.svg) beside the wordmark and the [simplified cameo](../site/favicon.svg) for browser tabs. The smaller version has an ink background to keep the ivory profile legible on light tabs. The hero is [site/portrait.webp](../site/portrait.webp), generated with the built-in imagegen tool and encoded as WebP for the site.
 - Newsreader and DM Sans are served locally from the Latin variable fonts in `@fontsource-variable/newsreader` and `@fontsource-variable/dm-sans` version 5.3.1. Retain the [Newsreader license](../site/fonts/newsreader-LICENSE.txt) and [DM Sans license](../site/fonts/dm-sans-LICENSE.txt).
 
 <details>
