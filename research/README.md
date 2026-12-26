@@ -8,6 +8,7 @@ The [register](https://github.com/afewell-hh/genaissance/issues/1) lists active 
 
 | Study | Research question | Evidence log |
 | --- | --- | --- |
+| [Agent-led maintenance](studies/agent-led-maintenance.md) | Can a practice detect neglected work and improve without taking decisions away from its owners? | [#26](https://github.com/afewell-hh/genaissance/issues/26) |
 | [Hedgehog NetBox Plugin](studies/hnp-sprint-practice.md) | Can a reviewer predict an output independently before reading the writer's answer? | [#21](https://github.com/afewell-hh/genaissance/issues/21) |
 | [NeoCloud Economics](studies/neocloud-economics.md) | Can an operator reproduce the economic decision, and what did specialist review catch? | [#24](https://github.com/afewell-hh/genaissance/issues/24) |
 | [Genaissance](studies/genaissance-first-engagement.md) | Can an incoming lead identify the permitted next action unaided? | [#2](https://github.com/afewell-hh/genaissance/issues/2) |

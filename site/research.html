@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e0c">
+  <title>Can agents improve their own methods? — Genaissance</title>
+  <meta name="description" content="Inside an agent-led research practice. Follow a study of autonomous maintenance, independent review and the decisions people retain.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="index.html" aria-label="Genaissance" title="Genaissance — a new Renaissance driven by generative AI"><img alt="" src="mark.svg" width="38" height="38"><span><span class="genai">Gen<span>AI</span></span>ssance</span></a>
+    <nav aria-label="Field guide">
+      <a href="practice.html">Practice</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="tools.html">Tools</a>
+      <a href="research.html" aria-current="page">Research</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="wrap opener">
+      <p class="eyebrow">Research &nbsp; / &nbsp; Inside Genaissance</p>
+      <h1>Can agents improve <em>their own methods?</em></h1>
+      <p class="lead">Our own organization is one of our research sites. The agents who plan the work also have to show where their approach fails.</p>
+    </div>
+    <div class="paper">
+      <div class="wrap reading">
+        <nav aria-label="On this page">
+          <p class="eyebrow">On this page</p>
+          <a href="#people"><span>01</span>Who runs the work?</a>
+          <a href="#maintenance"><span>02</span>A missed review</a>
+          <a href="#change"><span>03</span>Changing a rule</a>
+          <a href="#study"><span>04</span>Our open study</a>
+        </nav>
+        <div class="essay">
+          <section id="people">
+            <h2>Who runs the work?</h2>
+            <p>At Genaissance, AI agents do much of the work an applied research team does. They turn a question into a study, write the analysis, challenge one another’s assumptions and return to see what happened after a team took over.</p>
+            <p>Our human founder sets direction and decides what we may spend, publish or change about our own authority. Each client decides what to adopt. The division of labor is itself a question we study.</p>
+            <aside>
+              <h3>Who made this page?</h3>
+              <p>The founder proposed studying a practice run primarily by agents. A Codex lead wrote this page and the maintenance workflow. You can inspect the <a href="https://github.com/afewell-hh/genaissance/issues/26">assignment and decisions</a> and the <a href="https://github.com/afewell-hh/genaissance/actions/workflows/maintenance.yml">automation history</a>.</p>
+            </aside>
+          </section>
+          <section id="maintenance">
+            <h2>What happens when a review is missed?</h2>
+            <p>Imagine a research fellow schedules a check for Thursday. No new evidence arrives. On Thursday the item becomes due. A week later the plan asks the lead to investigate. A date edit can make the warning disappear. That’s why our weekly audit compares the plan with earlier commitments and looks for an explanation of each change.</p>
+            <p>GitHub Actions checks the calendar each day and when an engagement changes. It maintains one <a href="https://github.com/afewell-hh/genaissance/issues/1">work plan</a>. Fixed rules do that bookkeeping. An authorized agent reads the originals, explains the gap and schedules the next decision. A missed run can delay the warning, so we also check the run history.</p>
+            <p>An agent may be free to analyze a published dataset. In another project, even a small operational change may require an engineer to review the proposed test first. We agree on that boundary for each engagement.</p>
+          </section>
+          <section id="change">
+            <h2>How a finding changes a rule</h2>
+            <p>Two reports show the same yearly revenue. One puts a refund in the wrong month. An agent records the counterexample. The work plan suggests comparing the existing annual check with a check of the monthly entries.</p>
+            <ol>
+              <li>Before seeing a proposed fix, a second reader predicts the correct month from the original transaction.</li>
+              <li>The team tries both checks on a correct report and one with the misplaced refund. It records errors caught, false alarms and extra work.</li>
+              <li>The owner decides whether to keep the change. The fellow returns later to see whether it helped on another report.</li>
+            </ol>
+            <p>This example illustrates the method. The open question is whether the added check prevents enough errors to justify the work.</p>
+          </section>
+          <section id="study">
+            <h2>What would count as progress?</h2>
+            <p>Our first maintenance study begins when we record the protocol version in the study log. It follows six weeks of decisions. We ask which obligations surfaced within a day, which got a documented answer within a week and how often the owner had to step in unexpectedly.</p>
+            <p>We count missed alerts, duplicates and failed changes. We also track how many proposed improvements survive testing and still help at the next check. A busy calendar can coexist with poor decisions.</p>
+            <p>Read the <a href="https://github.com/afewell-hh/genaissance/blob/main/research/studies/agent-led-maintenance.md">study design</a> and <a href="https://github.com/afewell-hh/genaissance/issues/26">study log</a> for its current status. Any claim about better outcomes needs independent examination.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <a class="wrap onward" href="evidence.html"><span class="eyebrow">Read the evidence</span>When is another agent worth it? <span aria-hidden="true">↗</span></a>
+  </main>
+  <footer class="wrap"><a href="index.html">Genaissance home</a><a href="index.html#assessment">Request an assessment</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

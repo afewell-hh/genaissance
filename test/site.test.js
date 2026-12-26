@@ -35,7 +35,7 @@ test('the project subpath resolves assets, controls and links across the field g
       if (fragment) assert.ok(attrs('id', read(name || file)).includes(fragment), target);
     }
   }
-  for (const chapter of ['practice.html', 'evidence.html', 'tools.html']) {
+  for (const chapter of ['practice.html', 'evidence.html', 'tools.html', 'research.html']) {
     assert.ok(pages.includes(chapter) && attrs('href').includes(chapter));
     assert.match(read(chapter), /href="index.html#assessment"/);
     assert.doesNotMatch(read(chapter), /<(form|script)\b/i);
