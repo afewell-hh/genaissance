@@ -1,0 +1,34 @@
+# NeoCloud Economics · Can an operator reproduce the decision?
+
+**NCE-01 · Prospective observational series** · [Engagement and observation log](https://github.com/afewell-hh/genaissance/issues/24) · [Historical field note](../../docs/cases/neocloud.md)
+
+## Ownership and permissions
+
+The [NeoCloud lead](https://github.com/afewell-hh/neocloud-economics/issues/12) owns delivery, releases and adoption under the [product plan](https://github.com/afewell-hh/neocloud-economics/issues/4). Genaissance fellow Codex / genesis-20261224 maintains the public study log. The [handoff](https://github.com/afewell-hh/neocloud-economics/issues/51) stands. No agent dispatch, client posting, product changes or new collection from people. No authority for submission or publication.
+
+Use approved public task records, dated economic inputs and released artifacts only. Record versioned references, arithmetic, task-level counts and uncertainty in #24. Exclude identities, individual performance, raw conversations, private feeds, saved operator scenarios and usage telemetry. Recheck retention and permission quarterly. On withdrawal stop observation and review removal with the owner. Follow the [field research procedure](../README.md) for restricted evidence. An analysis reader independent of delivery must be named before scoring is accepted or any scientific claim is made.
+
+## Question and design
+
+Can a reader reconstruct a published economic choice from its own edition's sources and assumptions? Does a documented independent calculation before implementation review help identify a consequential error? The expectation is better traceability on tasks with the calculation. More difficult changes may attract more reviewers. Better source notes, stronger tests or different release timing could explain the result. Track responsibilities and input order. A specialist title alone establishes neither independence nor effect.
+
+**Historical calibration only.** The [procurement example](../../docs/cases/neocloud.md#replaying-a-procurement-decision) separates expected value, a confirmed delay and a publication check. It motivated the question and cannot count toward its answer.
+
+**Window.** Start at the UTC protocol pin in #24. Screen new NeoCloud Economics PRs in the first 90 days by opening time, then PR number, including drafts and closed work. Enroll the first six distinct decision changes, or fewer if the window ends. Log all screened PRs with reasons through the cutoff. One unit is a task changing an operator-facing numeric comparison, ranking, break-even point or cost per billed unit through revised inputs, calculation or presentation. Include failed releases and work with no specialist. Exclude unrelated infrastructure, prose-only changes and unchanged outputs. Group follow-up PRs for the same task with the first. Use its linked decision issue, otherwise its first PR number. Flag uncertain grouping before inspecting results.
+
+Use the first stated quantitative decision in the original task (or opening PR description for standalone work), breaking ties by document order. Record the claim, unit, edition and expected precision before checking review findings. If the original is unavailable mark selection uncertain. Never substitute a better documented claim. Follow each unit until 30 days after PR opening. Preserve the first released version and track any corrections through that cutoff. Record a later release separately.
+
+## Measures and decision
+
+1. **Reconstruct.** Use the edition's public numerical inputs, terms, source vintage, bounds and model assumptions. Record a worked calculation or runnable command before comparing with the output. Never silently substitute current prices. Separate estimates from observations, billed from installed hours and expected from realized outcomes.
+2. **Verify.** Match the exact published version to the task and check the visible result. Require the same unit and decision, including ties, and agreement within half the last displayed unit using the declared rounding rule. A ranking reversal fails even if displayed amounts round together. A missing conversion or irreconcilable result is a mismatch when the source suffices. Mark an inaccessible edition or insufficient evidence unknown. A successful deploy alone cannot pass.
+3. **Count.** Primary measure is verified reproductions divided by released cases within follow-up. Include unknowns in that denominator. Show lower and upper bounds by counting unknowns first as failures then successes. Report matched, mismatched and unknown separately. Show released / enrolled, unpublished, pending and unknown release status alongside it. Do not assume an unknown release was unpublished. Report no rate when the denominator is zero.
+4. **Trace review.** Code four paths separately. Use input-first calculation, other documented review, confirmed no review, or unknown. Silence is unknown. Require dated work plus an explicit statement of inputs seen for input-first. Record the reviewer’s first finding, independent reproduction, affected revision and whether a correction preceded release. Count confirmed decision-changing defects, false alarms and unresolved findings separately. Record review rounds and elapsed PR-to-publication time where observed. Time waiting is distinct from human effort or subscription use, which may be unknown.
+
+Show the individual cases and counts by review path within comparable decision types. Process cases in opening order. When available pair each input-first case with the nearest earlier unused ordinary-review case of the same decision type and change type. Use the first applicable type in each ordered list. Decision types are ranking, threshold, unit cost and other comparison. Change types are formula, input and presentation. Do not pool incomparable cases. A reader replays the calculation and checks exclusions, version links and coding independently. Preserve disagreements and negative findings.
+
+A confirmed change in the decision warrants review of that failure mode. Repeated reproduction with a distinct verified catch supports proposing a larger comparison. If review duplicates work or misses an error, reconsider the task split. With no comparable pairs, unknown outcomes or no eligible tasks, state what remains unresolved. Six or fewer selected cases from one evolving site cannot establish causation or general productivity gains.
+
+## Long-term follow-up
+
+Check the first eligible PR or 31 December 2026, then monthly. At 90 days close enrollment and finish any remaining follow-up. Record the result even for an empty window. Quarterly, check whether the method still fits and whether an approved update merits an offer. Obtain separate contact authorization before any offer. A later window needs a new decision and pinned protocol. No external registration or submission.
