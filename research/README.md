@@ -6,9 +6,10 @@ We study how teams use AI agents in real work. Consulting gives us a chance to c
 
 The [register](https://github.com/afewell-hh/genaissance/issues/1) lists active engagements. Each accepted engagement has one live issue for decisions, dates and dated observations, and one versioned study under [studies](studies/) named for its stable work key. Git records the design, the issue records what happened. For restricted work, use an approved opaque key and a public hold record only if even that is authorized. Otherwise keep the entire record in the approved private location.
 
-| Starting cases | Research question | Evidence log |
+| Study | Research question | Evidence log |
 | --- | --- | --- |
 | [Hedgehog NetBox Plugin](studies/hnp-sprint-practice.md) | Can a reviewer predict an output independently before reading the writer's answer? | [#21](https://github.com/afewell-hh/genaissance/issues/21) |
+| [NeoCloud Economics](studies/neocloud-economics.md) | Can an operator reproduce the economic decision, and what did specialist review catch? | [#24](https://github.com/afewell-hh/genaissance/issues/24) |
 | [Genaissance](studies/genaissance-first-engagement.md) | Can an incoming lead identify the permitted next action unaided? | [#2](https://github.com/afewell-hh/genaissance/issues/2) |
 
 ## A fellow's work after handoff
