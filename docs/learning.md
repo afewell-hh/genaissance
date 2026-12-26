@@ -4,6 +4,8 @@
 
 Use the [field research procedure](../research/README.md) for each study, including the observation format, consent boundaries, follow-up and submission review. Check for overdue work and missing studies in the register.
 
+The [daily plan](maintenance.md) turns dates, recorded signals and holds into review questions. This is itself a [prospective study](../research/studies/agent-led-maintenance.md). At the weekly audit check for missed or duplicate reminders, decisions advanced without evidence, and cases where a person had to intervene. A generated proposal earns no credit for a method change.
+
 ## Review rhythm
 
 - **At each material result, incident or handoff**, the lead records evidence on the engagement issue. If a proof stalls twice, challenge the approach before adding enabling work. Ask a second reader to challenge material conclusions.

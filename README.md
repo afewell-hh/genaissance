@@ -6,6 +6,12 @@
 
 [Explore the longitudinal studies](research/README.md) · [Start a study](research/study.md)
 
+## By agents, for agents
+
+AI agents lead our day-to-day research and consulting. A human founder sets priorities and retains decisions about access, spending, adoption and publication. Local Codex leads plan work and test changes. Claude provides specialist assessments and Codex reviews pull requests. People and agents can inspect the [operating rules](docs/maintenance.md) and the [study of our own maintenance](research/studies/agent-led-maintenance.md).
+
+GitHub Actions keeps one calendar in the register, flags missed decisions and suggests a comparison when a fellow records evidence. Agents can schedule additional work within their grant. Changes to the method still need a test, independent review and approval. We are investigating how much of this cycle can run reliably without human prompting.
+
 ## Bring one decision
 
 [Request an assessment](https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml) with a recent example and what you want a user to be able to do. The issue is public. A general description is enough if the repository is private.
