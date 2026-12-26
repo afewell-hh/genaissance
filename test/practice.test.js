@@ -124,7 +124,12 @@ test('accepted engagements link a study or surface a gap without contacting a cl
   item.labels[1].name='state:blocked';
   item.body=item.body.replace('missing-record','../private');
   assert.doesNotMatch(summary([item],'org/repo',today),/private/);
-  assert.match(reminder([item],today),/#21/);
+  assert.match(summary([item],'org/repo',today),/check study record/);
+  item.body=item.body.replace('../private','unknown');
+  for (const state of ['ready','active']) {
+    item.labels[1].name='state:'+state;
+    assert.match(reminder([item],today),/#21/);
+  }
   item.labels[1].name='state:intake';
   assert.equal(reminder([item],today),'');
   item.labels[1].name='state:active';
