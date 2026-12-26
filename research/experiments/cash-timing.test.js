@@ -32,9 +32,10 @@ function boundary(flow, paidAt) {
     if (npv(flow, mid, paidAt) < 0) low = mid;
     else high = mid;
   }
-  assert.ok(npv(flow, high - 1, paidAt) < 0);
-  assert.ok(npv(flow, high, paidAt) >= 0);
-  return high;
+  const below = npv(flow, high - 1, paidAt);
+  const at = npv(flow, high, paidAt);
+  assert.ok(below < 0 && at >= 0);
+  return {first:high, below, at};
 }
 
 function close(actual, expected) {
@@ -47,20 +48,25 @@ test('an omitted payment month cannot silently become month 2', () => {
 });
 
 test('month 2 control: reversing the date error changes value but preserves the first viable volume', () => {
-  assert.equal(boundary(handoffs, 2), 10);
-  close(npv(handoffs, 9, 2), -4042.254905);
-  close(npv(handoffs, 10, 2), 1570.823665);
-  assert.equal(boundary(handoffs, 3), 10);
-  close(npv(handoffs, 10, 3), 1939.772765);
+  const source = boundary(handoffs, 2);
+  const exchanged = boundary(handoffs, 3);
+  assert.equal(source.first, 10);
+  assert.equal(exchanged.first, 10);
+  close(source.below, -4042.254905);
+  close(source.at, 1570.823665);
+  close(exchanged.below, -3673.305805);
+  close(exchanged.at, 1939.772765);
 });
 
 test('month 3 exception: both dates bracket a threshold but give opposite decisions inside the gap', () => {
-  const original = boundary(requests, 2);
-  const corrected = boundary(requests, 3);
-  assert.equal(original, 4_625_394);
-  assert.equal(corrected, 4_623_586);
-  close(npv(requests, corrected - 1, 3), -0.104875);
-  close(npv(requests, corrected, 3), 0.099237);
+  const source = boundary(requests, 3);
+  const exchanged = boundary(requests, 2);
+  assert.equal(source.first, 4_623_586);
+  assert.equal(exchanged.first, 4_625_394);
+  close(source.below, -0.104875);
+  close(source.at, 0.099237);
+  close(exchanged.below, -0.019573);
+  close(exchanged.at, 0.184539);
   close(npv(requests, 4_624_000, 2), -284.347517);
   close(npv(requests, 4_624_000, 3), 84.601583);
 });
