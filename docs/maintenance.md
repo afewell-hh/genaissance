@@ -51,6 +51,16 @@ A signal pairs a category with the numeric ID of an existing evidence comment on
 
 For a trial, record scope, baseline, reviewer, cost ceiling, outcome, stop rule and rollback on the issue. Route any implementation through an authorized PR. After acceptance record the version and schedule the next measurement. Remove the signal once disposition is logged. A failed test is evidence. Revert a harmful practice by reviewed change and keep the result. Never self-expand permissions, renew allowances or automatically propagate a client method.
 
+## Check the opening commitments
+
+Through 13 Feb 2027 UTC, the maintenance run summary and local preview compare the same issue snapshot with [six frozen obligations](https://github.com/afewell-hh/genaissance/issues/26#issuecomment-8089478710). This [comparison](../scripts/obligation-audit.js) covers the opening cohort only. Preserve later commitments separately in #26. The job prints the same public summary in its log for CLI verification. It adds nothing to the register comment.
+
+Read the plan and comparison together. Match issue, UTC date and task. A different task on that day is a change. A moved, removed or closed entry is absent on its original date. Check the dated decision before treating any difference as a failure. Inspect the plan for the reason behind a hold. A paused register gives unavailable evidence. A missing run leaves no summary.
+
+The weekly flag applies the existing reminder rule to the issue on the same UTC day. It can flag a different task or a missing study. It does not show that a Monday reminder ran. For example, the 28 Dec follow-up can be due while the 31 Dec main review is still ahead.
+
+At the audit open the first matching completed run, check the visible alert and UTC completion time, then record the run link, any changed input, gaps and disposition on #26 under the [study rules](../research/studies/agent-led-maintenance.md). A preview cannot establish detection. Remove the comparison by reviewed revert if it interferes with maintenance.
+
 ## Operate and recover
 
 [Actions](../.github/workflows/maintenance.yml) reconciles daily at 09:17 UTC, on relevant issue and main-branch changes, and on a manual dispatch on main. The [Monday review](../.github/workflows/queue.yml) remains a separate reminder. [Scheduled runs can be delayed or missed](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). A later run reads current state. Check the [run history](https://github.com/afewell-hh/genaissance/actions/workflows/maintenance.yml), including failures, superseded jobs and whether the schedule is still enabled, at every review. A stale comment does not establish that a job ran.

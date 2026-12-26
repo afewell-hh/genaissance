@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const {execFileSync} = require('node:child_process');
 const {facts} = require('./work-queue');
+const {audit} = require('./obligation-audit');
 const repo = 'afewell-hh/genaissance';
 const marker = '<!-- genaissance-maintenance-v1 -->';
 const tasks = {
@@ -76,7 +77,7 @@ function plan(issues, today) {
     const add = (date, name) => {
       const days = (Date.parse(today) - Date.parse(date)) / 86400000;
       const status = days >= 7 ? 'Escalate' : days >= 0 ? 'Due' : 'Planned';
-      rows.push({number:i.number, when:date, mode:profile[1],
+      rows.push({number:i.number, when:date, task:name, status, mode:profile[1],
         action:status+' · '+tasks[name]});
     };
     add(f.review,task || profile[2]);
@@ -122,7 +123,8 @@ function main() {
     {encoding:'utf8',maxBuffer:32*1024*1024}));
   const list = path => api('--paginate','--slurp','repos/'+repo+'/'+path).flat();
   const issues = list('issues?state=open&per_page=100');
-  const rows = plan(issues,new Date().toISOString().slice(0,10));
+  const today = new Date().toISOString().slice(0,10);
+  const rows = plan(issues,today);
   let result = 'preview';
   if (apply) {
     const prior = rows ? list('issues/1/comments?per_page=100') : [];
@@ -132,9 +134,11 @@ function main() {
       if (saved.body !== body) throw Error('Reconcile saved plan before any retry');
     });
   }
-  const report = 'Maintenance · '+result+'\n\n'+(rows ? render(rows) : 'No active register')+'\n';
+  const report = 'Maintenance · '+result+'\n\n'+(rows ? render(rows) : 'No active register')+'\n\n'+
+    audit(issues,rows,today);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,report);
-  else process.stdout.write(report);
+  // Keep the same public summary available for verification via gh run view.
+  process.stdout.write(report);
 }
 if (require.main === module) main();
 module.exports = {plan,render,reconcile,permitted};
