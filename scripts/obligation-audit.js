@@ -12,7 +12,7 @@ const opening = [
   [24,'2027-01-26','verify']
 ];
 
-function audit(issues, rows, today) {
+function compare(issues, rows, today) {
   // Stop after the study's final follow-up. Never extend the cohort automatically.
   if (today > '2027-02-13') return '';
   const lines = [
@@ -39,5 +39,14 @@ function audit(issues, rows, today) {
   }
   lines.push('', 'Check changes against dated decisions before scoring. This snapshot cannot establish timely detection or completion.');
   return lines.join('\n')+'\n';
+}
+
+// A broken comparison must not obscure the actual plan or mask a write failure.
+function audit(issues, rows, today) {
+  try {
+    return compare(issues,rows,today);
+  } catch {
+    return '**Comparison unavailable.** Check the frozen schedule manually and record the gap on #26.\n';
+  }
 }
 module.exports = {audit};

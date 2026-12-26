@@ -64,10 +64,31 @@ test('defect and authority holds, closure and paused register never count as due
   i.body += '\n### Follow-up\n@claude hidden';
   assert.match(report(issues),/12-28 \| assess \| Held/);
   assert.doesNotMatch(report(issues),/@claude|hidden/);
-  i.labels[1].name = 'state:blocked';
+  assert.match(plan(issues,'2026-12-28').find(r=>r.number===26).action,/Repair the date/);
+  i.body = opening().at(-1).body;
+  i.labels.find(l=>l.name==='state:active').name = 'state:blocked';
+  assert.equal(plan(issues,'2026-12-28').find(r=>r.number===26).action,'Check permission status only');
   assert.match(report(issues),/12-28 \| assess \| Held/);
   i.state = 'closed';
   assert.match(report(issues),/12-28 \| assess \| Absent \| Not open \| No/);
   issues.shift();
   assert.equal(report(issues).split('| Unavailable |').length-1,6);
+});
+
+test('a primary task substitution leaves the earlier follow-up intact', () => {
+  const issues = opening();
+  issues.at(-1).body += '\n### Review task\nverify';
+  assert.match(report(issues),/12-28 \| assess \| Due/);
+  assert.match(report(issues),/12-31 \| assess \| Changed to verify/);
+});
+
+test('a failed comparison leaves the plan readable and exposes no exception text', () => {
+  const issues = opening();
+  const rows = plan(issues,'2026-12-28');
+  const before = render(rows);
+  Object.defineProperty(issues[1],'body',{get(){throw Error('hidden');}});
+  const result = audit(issues,rows,'2026-12-28');
+  assert.match(result,/Comparison unavailable/);
+  assert.doesNotMatch(result,/hidden|\| Due/);
+  assert.equal(render(rows),before);
 });

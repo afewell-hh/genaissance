@@ -55,7 +55,7 @@ For a trial, record scope, baseline, reviewer, cost ceiling, outcome, stop rule 
 
 Through 13 Feb 2027 UTC, the maintenance run summary and local preview compare the same issue snapshot with [six frozen obligations](https://github.com/afewell-hh/genaissance/issues/26#issuecomment-8089478710). This [comparison](../scripts/obligation-audit.js) covers the opening cohort only. Preserve later commitments separately in #26. The job prints the same public summary in its log for CLI verification. It adds nothing to the register comment.
 
-Read the plan and comparison together. Match issue, UTC date and task. A different task on that day is a change. A moved, removed or closed entry is absent on its original date. Check the dated decision before treating any difference as a failure. Inspect the plan for the reason behind a hold. A paused register gives unavailable evidence. A missing run leaves no summary.
+Read the plan and comparison together. Match issue, UTC date and task. A different task on that day is a change. A moved, removed or closed entry is absent on its original date. Check the dated decision before treating any difference as a failure. Inspect the plan for the reason behind a hold. A paused register gives unavailable evidence. If the comparison fails, use the plan and frozen schedule directly and record the gap on #26. A missing run leaves no summary. A change confined to the comparison file takes effect at the next eligible run.
 
 The weekly flag applies the existing reminder rule to the issue on the same UTC day. It can flag a different task or a missing study. It does not show that a Monday reminder ran. For example, the 28 Dec follow-up can be due while the 31 Dec main review is still ahead.
 

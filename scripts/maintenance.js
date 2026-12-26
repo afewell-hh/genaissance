@@ -125,6 +125,7 @@ function main() {
   const issues = list('issues?state=open&per_page=100');
   const today = new Date().toISOString().slice(0,10);
   const rows = plan(issues,today);
+  const comparison = audit(issues,rows,today);
   let result = 'preview';
   if (apply) {
     const prior = rows ? list('issues/1/comments?per_page=100') : [];
@@ -135,7 +136,7 @@ function main() {
     });
   }
   const report = 'Maintenance · '+result+'\n\n'+(rows ? render(rows) : 'No active register')+'\n\n'+
-    audit(issues,rows,today);
+    comparison;
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,report);
   // Keep the same public summary available for verification via gh run view.
   process.stdout.write(report);
