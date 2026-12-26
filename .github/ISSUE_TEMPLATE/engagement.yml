@@ -8,6 +8,8 @@ body:
         This issue is public. Search for related work first. Use only approved public information.
         Omit sensitive names, private links, credentials and logs. A generic description is fine.
         A request starts intake only. It grants no access, agent dispatch or client changes.
+        A fellow can follow up after handoff. Research participation and publication are optional.
+        [How follow-up works](https://github.com/afewell-hh/genaissance/blob/main/research/README.md)
         [See two sample assessments](https://github.com/afewell-hh/genaissance/blob/main/docs/cases/assessment.md)
   - type: dropdown
     id: kind

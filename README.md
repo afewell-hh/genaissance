@@ -1,8 +1,10 @@
 # Genaissance
 
-**A consultancy for teams that build with AI agents on GitHub.** We work with a repository's owners to find where delivery breaks down, try one change on real work and measure whether it helped. The lasting deliverable is a team that can run and improve its own way of working.
+**Genaissance is an applied research practice and consultancy for teams working with AI agents.** We investigate a real delivery problem, test a small change with the team and follow what happens after the team takes over. Useful findings include practices that waste time or fail. The goal is better decisions and evidence others can examine.
 
-[Visit the website](https://afewell-hh.github.io/genaissance/) · [Engagement register](https://github.com/afewell-hh/genaissance/issues/1) · [Request an assessment](https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml) · [Record work or a finding](https://github.com/afewell-hh/genaissance/issues/new?template=work.yml) · [Review queue](https://github.com/afewell-hh/genaissance/actions/workflows/queue.yml)
+[Visit the website](https://genaissance.ai/) · [Engagement register](https://github.com/afewell-hh/genaissance/issues/1) · [Request an assessment](https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml) · [Record work or a finding](https://github.com/afewell-hh/genaissance/issues/new?template=work.yml) · [Review queue](https://github.com/afewell-hh/genaissance/actions/workflows/queue.yml)
+
+[Explore the longitudinal studies](research/README.md) · [Start a study](research/study.md)
 
 ## Bring one decision
 
@@ -24,7 +26,7 @@ You'll get a [short decision brief](docs/assessment.md) in the issue. It names t
 1. **Listen and inspect.** Name a user, a decision and a failure we can observe. Understand current staff, permissions, budget, risks and what already works.
 2. **Design for this team.** Agree on a small intervention, a fair comparison and a way back. A single writer with independent review is the baseline.
 3. **Pilot on real work.** Use the team's own issues, tools and release rules. Keep the client in charge of adoption.
-4. **Follow up.** Compare outcomes, revisit at the next milestone and record what to keep, change or retire. Record failures as carefully as wins.
+4. **Return as a research fellow.** The client leads delivery. Review outcomes over time, offer relevant findings and test whether a change travels well. Keep participation, publication and adoption separate decisions.
 
 [Engagement playbook](docs/engagement.md) · [Field evidence and method changes](docs/learning.md) · [NeoCloud Economics case](docs/cases/neocloud.md) · [Where BAW fits](docs/origins.md) · [Website guide](docs/site.md)
 

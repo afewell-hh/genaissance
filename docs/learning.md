@@ -2,6 +2,8 @@
 
 **Question for every change** · Does it move a real decision forward at an acceptable cost without sacrificing quality or owner control?
 
+Use the [field research procedure](../research/README.md) for each study, including the observation format, consent boundaries, follow-up and submission review. Check for overdue work and missing studies in the register.
+
 ## Review rhythm
 
 - **At each material result, incident or handoff**, the lead records evidence on the engagement issue. If a proof stalls twice, challenge the approach before adding enabling work. Ask a second reader to challenge material conclusions.

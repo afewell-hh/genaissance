@@ -110,3 +110,25 @@ test('an assessment accepts a public target or a withheld one without granting w
     assert.deepEqual(facts(item).assets, []);
   }
 });
+
+test('accepted engagements link a study or surface a gap without contacting a client', () => {
+  const item = issue(21, 'hnp-sprint-practice');
+  item.labels = ['type:engagement','state:review','area:delivery'].map(name=>({name}));
+  const today = '2026-12-26';
+  assert.match(summary([item], 'org/repo', today), /studies\/hnp-sprint-practice\.md/);
+  assert.equal(reminder([item],today),'');
+  assert.match(reminder([item],'2026-12-31'),/#21/);
+  item.body = item.body.replace('hnp-sprint-practice','missing-record');
+  assert.match(summary([item], 'org/repo', today), /check study record/);
+  assert.match(reminder([item],today),/#21/);
+  item.labels[1].name='state:blocked';
+  item.body=item.body.replace('missing-record','../private');
+  assert.doesNotMatch(summary([item],'org/repo',today),/private/);
+  assert.match(reminder([item],today),/#21/);
+  item.labels[1].name='state:intake';
+  assert.equal(reminder([item],today),'');
+  item.labels[1].name='state:active';
+  item.labels[0].name='type:finding';
+  item.body=item.body.replace('engagement','finding');
+  assert.equal(reminder([item],today),'');
+});
