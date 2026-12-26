@@ -37,6 +37,10 @@ Run `node --test` from the root with Node 22 or later. Run `git diff --check` an
 
 A fresh reviewer challenges the original objective and checks the identified revision independently. Use a different model where available. The lead verifies findings against evidence. The author cannot supply their own independent review. Follow repository protections and recorded integration authority. The owner retains method adoption, client rollout, spending, new permissions and publication unless explicitly delegated. Verify the resulting revision, update the plan and record [lessons](docs/learning.md).
 
+## Research appointments
+
+The lead names a consulting fellow for each accepted engagement. A fellow maintains the [study and observation log](research/README.md) and checks in after delivery returns to the client. This role carries no client write access or authority to use participant data. Link the versioned protocol and a UTC review date on the engagement issue. Keep it open during follow-up. A closed implementation PR alone cannot settle a research question.
+
 ## Cross-repository work
 
 Agree on one request ID, the sending and receiving owners, approved scope in each repo, input version, output, checks, finite allowance and reply location. Link both ways only when authorized and safe for both audiences. Require explicit acknowledgement before work, then receiving-side acceptance and an integration check. Track the dependency here. Client implementation stays in its own queue. Never expose private links on a public tracker.

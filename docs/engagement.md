@@ -29,10 +29,10 @@ Offer the client a recommended option and the least expensive credible alternati
 
 ## 3 · Pilot and transfer
 
-The engagement issue is the plan. Record a revision, baseline, ordered path to the next real result, evidence owner, comparison, time target, hard cap, excluded changes and next review. Get approval for the pilot from the appropriate owner. Link the client issue and the consulting question safely. Keep client secrets and implementation details in the client's approved location.
+The engagement issue is the plan. At acceptance name the fellow and client owner, agree on evidence and contact boundaries, and [pin the study](../research/README.md) before observing outcomes. Record a revision, baseline, ordered path to the next real result, evidence owner, comparison, time target, hard cap, excluded changes and next review. Get approval for the pilot from the appropriate owner. Link the client issue and the consulting question safely. Keep client secrets and implementation details in the client's approved location.
 
 Deliver a short operating guide in the client's language, one working example, appropriate entry instructions, and only the automation justified by the example. Pilot changes on a branch with a rollback path. Record the outcome even when the experiment fails.
 
 For a change of lead, consider the [four-part handoff brief and comparison](handoff.md). Use the existing full handoff unless a pilot is authorized.
 
-Ask a fresh session to locate the live assignment, restate boundaries and perform the next permitted action. Count corrections. Transfer ownership explicitly and retire the old grants. Agree on the next observation and [review the outcome](learning.md).
+Ask a fresh session to locate the live assignment, restate boundaries and perform the next permitted action. Count corrections. Transfer ownership explicitly and retire the old grants. Agree on the next observation and [review the outcome](learning.md). Keep the issue open through the agreed follow-up. A declined study leaves the client free to use the method.

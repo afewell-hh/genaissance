@@ -37,6 +37,14 @@ function intake(issue) {
   return Object.entries(suggested).filter(([k,v]) => v && !facet(issue,k).length)
     .map(([k,v]) => k + ':' + v);
 }
+// Only look up validated work keys among checked-in study filenames.
+const studyFiles = new Set(fs.readdirSync(__dirname + '/../research/studies', {withFileTypes:true})
+  .filter(entry => entry.isFile()).map(entry => entry.name));
+function studyStatus(issue, f) {
+  if (!facet(issue,'type').includes('engagement') ||
+      !facet(issue,'state').some(s => ['ready','active','review','blocked'].includes(s))) return null;
+  return f.key && studyFiles.has(f.key + '.md') ? 'linked' : 'missing';
+}
 function summary(issues, repo, today = new Date().toISOString().slice(0,10)) {
   const out = ['# Genaissance review · '+today, '',
     'Lead: inspect due engagements, weigh original evidence and record keep, revise, retire or unknown. Check the register for priority. A date is a reminder only.', ''];
@@ -54,6 +62,9 @@ function summary(issues, repo, today = new Date().toISOString().slice(0,10)) {
       return found[0];
     });
     if (!r.review && (values[0] === 'engagement' || r.type === 'engagement')) flags.push('set review date');
+    const study = studyStatus(r.i, r);
+    if (study === 'missing') flags.push('check study record');
+    if (study === 'linked') flags.push('[study](https://github.com/'+repo+'/blob/main/research/studies/'+r.key+'.md)');
     if (r.review && r.review <= today) flags.push('review due');
     if (values[2] === 'done') flags.push('check closure');
     if (!r.key) flags.push('confirm key');
@@ -72,11 +83,12 @@ function summary(issues, repo, today = new Date().toISOString().slice(0,10)) {
 function reminder(issues, today) {
   const due = issues.filter(i => {
     const f = facts(i);
+    if (studyStatus(i,f) === 'missing') return true;
     return f.review ? f.review <= today : f.type === 'engagement' || facet(i,'type').includes('engagement');
   });
   if (!due.length) return '';
   return '**Review due · ' + today + '**\n\n' + due.map(i => '#' + Number(i.number)).join(', ') +
-    '\n\nLead, check the original evidence, record a result or blocker, and confirm the next date. No model requested.';
+    '\n\nFellow, check study coverage and permission first. For due work record evidence or a gap, then confirm the next date. No model requested.';
 }
 function main() {
   const repo = process.env.GITHUB_REPOSITORY;
