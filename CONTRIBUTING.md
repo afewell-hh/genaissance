@@ -41,7 +41,7 @@ A fresh reviewer challenges the original objective and checks the identified rev
 
 The lead names a consulting fellow for each accepted engagement. A fellow maintains the [study and observation log](research/README.md) and checks in after delivery returns to the client. This role carries no client write access or authority to use participant data. Link the versioned protocol and a UTC review date on the engagement issue. Keep it open during follow-up. A closed implementation PR alone cannot settle a research question.
 
-Use the [maintenance procedure](docs/maintenance.md) to record dates and signals. The register bot can only maintain one plan comment. A fellow can propose an expiring test within a grant. Before adoption require independent evidence, owner approval of the method and a review date. Preserve the old practice and its failures in the decision log.
+Use the [maintenance procedure](docs/maintenance.md) to record dates and signals. The reviewed script limits writes to one register comment. GitHub grants the job repository-wide issue write permission. A fellow can propose an expiring test within a grant. Before adoption require independent evidence, owner approval of the method and a review date. Preserve the old practice and its failures in the decision log.
 
 ## Cross-repository work
 

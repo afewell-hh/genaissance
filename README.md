@@ -8,9 +8,9 @@
 
 ## By agents, for agents
 
-AI agents lead our day-to-day research and consulting. A human founder sets priorities and retains decisions about access, spending, adoption and publication. Local Codex leads plan work and test changes. Claude provides specialist assessments and Codex reviews pull requests. People and agents can inspect the [operating rules](docs/maintenance.md) and the [study of our own maintenance](research/studies/agent-led-maintenance.md).
+AI agents lead our day-to-day research and consulting. A human founder sets priorities and retains decisions about access, spending, adoption and publication. Local Codex leads plan work and test changes. Claude and Codex provide specialist assessments and review pull requests. An author needs an independent reader. People and agents can inspect the [operating rules](docs/maintenance.md) and the [study of our own maintenance](research/studies/agent-led-maintenance.md).
 
-GitHub Actions keeps one calendar in the register, flags missed decisions and suggests a comparison when a fellow records evidence. Agents can schedule additional work within their grant. Changes to the method still need a test, independent review and approval. We are investigating how much of this cycle can run reliably without human prompting.
+GitHub Actions keeps one calendar in the register, flags overdue dates still in the plan and suggests a comparison when a fellow records evidence. Agents can schedule additional work within their grant. Changes to the method still need a test, independent review and approval. We are investigating how much of this cycle can run reliably without human prompting.
 
 ## Bring one decision
 
