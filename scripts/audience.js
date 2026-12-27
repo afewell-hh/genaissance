@@ -38,6 +38,11 @@ function collect(read) {
     try { output[metric] = snapshot(metric,read(metric)); }
     catch { output[metric] = {status:'unknown'}; }
   }
+  const {views, clones} = output;
+  const missing = views.status === 'unknown' || clones.status === 'unknown';
+  output.sameDates = missing ? null :
+    views.from === clones.from && views.through === clones.through;
+  output.bothFourteenDays = missing ? null : views.days === 14 && clones.days === 14;
   return output;
 }
 if (require.main === module) {

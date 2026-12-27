@@ -46,3 +46,21 @@ test('an observed zero stays zero, and a failed source does not hide the other',
   assert.equal(output.confirmedHumanOutcomes,null);
   assert.doesNotMatch(JSON.stringify(output),/private failure/);
 });
+
+test('short or mismatched windows are visible without treating one as the other', () => {
+  const short = collect(example);
+  assert.equal(short.sameDates, true);
+  assert.equal(short.bothFourteenDays, false);
+  const shifted = collect(metric=>{
+    const data = example(metric);
+    if (metric==='clones') {
+      data.clones[0].timestamp='2026-12-02T00:00:00Z';
+      data.clones[1].timestamp='2026-12-03T00:00:00Z';
+    }
+    return data;
+  });
+  assert.equal(shifted.sameDates, false);
+  const absent = collect(()=>null);
+  assert.equal(absent.sameDates, null);
+  assert.equal(absent.bothFourteenDays, null);
+});
