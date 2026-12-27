@@ -86,3 +86,19 @@ test('only default branch maintenance with minimal permissions and no model secr
   assert.match(workflow,/cancel-in-progress: false/);
   assert.doesNotMatch(workflow,/contents: write|secrets\.|write-all|id-token: write|pull_request_target/);
 });
+
+test('HOSS has a separate local owner, cannot inherit another study or change the opening cohort', () => {
+  const key = 'hoss-appliance-delivery';
+  const hoss = item(32,key);
+  const [row] = view(hoss);
+  assert.equal(row.mode,'HOSS lead decides');
+  assert.equal(row.task,'verify');
+  assert.match(row.action,/^Due/);
+  assert.equal(view(item(32,'hnp-sprint-practice'))[0].when,'Hold');
+  assert.equal(view(item(33,key))[0].when,'Hold');
+  assert.match(view(item(32,key,'','blocked'))[0].action,/permission/);
+  const {audit} = require('../scripts/obligation-audit');
+  const issues = [register,study('')];
+  const snap = entries => audit(entries,plan(entries,today),today);
+  assert.equal(snap([...issues,hoss]),snap(issues));
+});
