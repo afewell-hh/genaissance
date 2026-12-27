@@ -1,18 +1,18 @@
 # Maintaining the Genaissance website
 
-The [GitHub Pages site](https://genaissance.ai/) serves the static contents of [site/](../site/). It uses project-relative URLs, local fonts and no analytics. Visitors can read the content with JavaScript disabled. Role selection and copying questions run in the browser. Only the visitor can submit a request, on GitHub's public issue form. Keep client material off the site.
+The [GitHub Pages site](https://genaissance.ai/) serves the static contents of [site/](../site/). It uses project-relative URLs, local fonts and no analytics. Visitors can read the content with JavaScript disabled. Role selection and copying questions run in the browser. Readers can submit questions and corrections through GitHub’s public feedback form. Only the founder selects engagements. Keep the site free of service offers and engagement intake. Keep client material off the site.
 
 ## Field guide
 
-Keep the homepage focused on the decisions a team faces. Link to [Practice](../site/practice.html) for the worked example, [Evidence](../site/evidence.html) for research and observations, and [Tools](../site/tools.html) for our GitHub implementation and an illustrative alternative. Each chapter is static HTML. Check the chapter navigation, local contents, citations and return to assessment with scripts disabled.
+Keep the homepage focused on the decisions a team faces. Link to [Practice](../site/practice.html) for the worked example, [Evidence](../site/evidence.html) for research and observations, and [Tools](../site/tools.html) for our GitHub implementation and an illustrative alternative. The [blog](../site/blog.html) carries dated commentary. Keep field reports linked to their evidence and distinguish commentary from research results. Each chapter is static HTML. Check the chapter navigation, local contents, citations and return to feedback with scripts disabled.
 
 Keep illustrative cases separate from measured outcomes. Date local observations, link to the decision record, and identify what a check could establish. Revisit research in context before carrying a finding over to new tools or settings. Check the documented workflow against the pinned revision when updating the example.
 
 ## Change and verify
 
-Work from a scoped issue and a PR. Keep the eight choices aligned with [the role contracts](agents/roles.json), check the destination of each field note and preserve the public disclosure before intake.
+Work from a scoped issue and a PR. Keep the eight choices aligned with [the role contracts](agents/roles.json), check the destination of each field note and preserve the public disclosure before feedback.
 
-Run `node --test` and `git diff --check`. Serve the static directory locally, for example with `python3 -m http.server 8000 --bind 127.0.0.1 --directory site`. Inspect the rendered desktop and mobile layouts. Follow the links, open and close the navigation with a keyboard, select each role, and check the question copied. Confirm the assessment leads to the public notice and the correct form. Do not submit a dummy public request.
+Run `node --test` and `git diff --check`. Serve the static directory locally, for example with `python3 -m http.server 8000 --bind 127.0.0.1 --directory site`. Inspect the rendered desktop and mobile layouts. Follow the links, open and close the navigation with a keyboard, select each role, and check the question copied. Confirm that feedback leads to the public notice and the short reader form, including from the old assessment bookmark. Do not submit a dummy public request.
 
 ## Publish a reviewed revision
 

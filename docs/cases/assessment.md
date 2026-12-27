@@ -7,7 +7,7 @@ Both teams have evidence that a step succeeded. What does that allow the owner t
 | [Will an operator understand the rate change?](#neocloud-economics) | The calculation crosses a price increment in one scenario. | Check interpretation with one contrasting example. |
 | [Should we send the request again?](#bounded-agent-workflow) | The sender verified delivery. The receiver had yet to acknowledge it. | Preserve the hold and the original request. |
 
-[Write a decision brief](../assessment.md) · [Bring a different example](https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml)
+[Write a decision brief](../assessment.md) · [Comment on these examples](https://github.com/afewell-hh/genaissance/issues/new?template=feedback.yml)
 
 ## NeoCloud Economics
 

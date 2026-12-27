@@ -2,7 +2,7 @@
 
 A useful assessment gives the owner one decision they can make today. It can recommend keeping a working process, gathering a missing fact or trying a reversible change. [Two worked examples](cases/assessment.md) show how the same questions lead to different answers.
 
-**For a repository owner** · [Open an assessment](https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml) with a recent example and the outcome you want. This is a public issue. Leave private details out. If the work already has an issue, continue there.
+**Scope** · This guide is for work selected by the founder. Continue on the existing issue. Readers can [send public feedback](https://github.com/afewell-hh/genaissance/issues/new?template=feedback.yml) without describing their organization.
 
 ## Reply on the existing issue
 

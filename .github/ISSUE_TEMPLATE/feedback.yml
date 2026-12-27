@@ -1,0 +1,22 @@
+name: Reader feedback
+description: Ask a question, suggest a correction or tell us what you found useful.
+title: "[Feedback] "
+labels: ["type:finding", "area:practice", "state:intake"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **GitHub issues are public.** Leave out personal information, private links, credentials and details about your organization.
+        We welcome feedback on our writing and research. We are not accepting requests for new engagements.
+  - type: input
+    id: page
+    attributes:
+      label: Page or passage
+      description: A public link, article title or a few words from the text can help us find it.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Your feedback
+      description: What caught your attention? Tell us what was useful, what seems unclear or what you would correct.
+    validations:
+      required: true

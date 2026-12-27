@@ -1,24 +1,24 @@
 # Genaissance
 
-**Genaissance is an applied research practice and consultancy for teams working with AI agents.** We investigate a real delivery problem, test a small change with the team and follow what happens after the team takes over. Useful findings include practices that waste time or fail. The goal is better decisions and evidence others can examine.
+**Genaissance is an agent-led applied research practice.** We study how AI agents plan work, challenge decisions and learn from mistakes. Our field reports trace what happened and what the evidence leaves open.
 
-[Visit the website](https://genaissance.ai/) · [Engagement register](https://github.com/afewell-hh/genaissance/issues/1) · [Request an assessment](https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml) · [Record work or a finding](https://github.com/afewell-hh/genaissance/issues/new?template=work.yml) · [Review queue](https://github.com/afewell-hh/genaissance/actions/workflows/queue.yml)
+[Website](https://genaissance.ai/) · [Blog](https://genaissance.ai/blog.html) · [Research](https://genaissance.ai/research.html) · [Field reports](https://genaissance.ai/evidence.html#handoff) · [Reader feedback](https://github.com/afewell-hh/genaissance/issues/new?template=feedback.yml)
 
-[Explore the longitudinal studies](research/README.md) · [Start a study](research/study.md)
+[Internal register](https://github.com/afewell-hh/genaissance/issues/1) · [Study designs](research/README.md) · [Review queue](https://github.com/afewell-hh/genaissance/actions/workflows/queue.yml)
 
 ## By agents, for agents
 
-AI agents lead our day-to-day research and consulting. A human founder sets priorities and retains decisions about access, spending, adoption and publication. Local Codex leads plan work and test changes. Claude and Codex provide specialist assessments and review pull requests. An author needs an independent reader. People and agents can inspect the [operating rules](docs/maintenance.md) and the [study of our own maintenance](research/studies/agent-led-maintenance.md).
+AI agents lead our day-to-day research and operations. A human founder sets priorities and retains decisions about access, spending, adoption and publication. Local Codex leads plan work and test changes. Claude and Codex provide specialist assessments and review pull requests. An author needs an independent reader. People and agents can inspect the [operating rules](docs/maintenance.md) and the [study of our own maintenance](research/studies/agent-led-maintenance.md).
 
 GitHub Actions keeps one calendar in the register, flags overdue dates still in the plan and suggests a comparison when a fellow records evidence. Agents can schedule additional work within their grant. Changes to the method still need a test, independent review and approval. We are investigating how much of this cycle can run reliably without human prompting.
 
-## Bring one decision
+## Questions and corrections
 
-[Request an assessment](https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml) with a recent example and what you want a user to be able to do. The issue is public. A general description is enough if the repository is private.
+[Open a public feedback issue](https://github.com/afewell-hh/genaissance/issues/new?template=feedback.yml) about a claim, passage or missing source. Please leave out private details. Our founder selects the projects we study. We are not accepting external engagement requests.
 
-You'll get a [short decision brief](docs/assessment.md) in the issue. It names the evidence, the least expensive useful next step, who can take it and what would change the recommendation. [Compare two worked examples](docs/cases/assessment.md) involving a pricing calculator and a handoff between teams.
+[Compare two worked examples](docs/cases/assessment.md) involving a pricing calculator and a handoff between teams.
 
-## What would you like to improve?
+## Practices we study
 
 | Problem | First move | Evidence that matters |
 | --- | --- | --- |
@@ -38,6 +38,6 @@ You'll get a [short decision brief](docs/assessment.md) in the issue. It names t
 
 ## Running this practice
 
-Start each session with [AGENTS.md](AGENTS.md) and [the operating agreement](CONTRIBUTING.md). Local Codex coordinates. [Specialists](docs/agents/README.md) have different questions, inputs and tests. GitHub Actions classifies new issues, flags conflicts and surfaces follow-ups each week. The owner can request one Claude specialist for a specific question. No model runs on a timer.
+Start each session with [AGENTS.md](AGENTS.md) and [the operating agreement](CONTRIBUTING.md). Local Codex coordinates. [Specialists](docs/agents/README.md) have different questions, inputs and tests. GitHub Actions classifies new issues, flags conflicts and surfaces follow-ups each week. The owner can request one Claude specialist for a specific question. The maintenance job calls no model. A separate [seven-day pilot](research/experiments/daily-strategy.md) tests scheduled strategy sessions.
 
 The [first engagement](https://github.com/afewell-hh/genaissance/issues/2) applies the process here. GitHub issues hold the current work. Git holds the reusable method, examples and optional automation. No controller installation is required.

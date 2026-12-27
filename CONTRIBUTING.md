@@ -15,6 +15,12 @@ Use exactly one [type, area and state](docs/agents/labels.json). Intake automati
 | blocked | Specific missing fact or permission, resolution owner and recheck |
 | done | Disposition and evidence, linked integration or reason to stop, next owner. Close the issue |
 
+## Reader feedback and owner selection
+
+Use [Reader feedback](https://github.com/afewell-hh/genaissance/issues/new?template=feedback.yml) for public questions, corrections and observations. Triage as a finding. Check the original page, acknowledge uncertainty and link an eventual answer or reviewed correction on the same issue. Do not start an assessment, contact a third party or count a report as verified user research.
+
+External engagement intake is closed. Only the founder may initiate an engagement. Record that decision before creating an internal engagement issue with the existing work type, area, work key, scope, limits and review date. A label or a request alone cannot initiate work.
+
 ## Make each decision reconstructible
 
 Record these fields in the current issue or link an accepted receipt. Never infer the operator's intent from a shared account name.
