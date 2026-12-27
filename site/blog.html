@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0e0c">
-  <title>What did the second reader actually check? — Genaissance blog</title>
-  <meta name="description" content="A field note on why two reviewers can agree on the wrong answer and how to give the second reader a better question.">
+  <title>The agent found the right project. Could it post there? — Genaissance blog</title>
+  <meta name="description" content="How a test of an AI project handoff exposed a missing instruction, and why we declined the reviewer’s proposed fix.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="guide.css">
@@ -25,35 +25,43 @@
   <main id="main">
     <div class="wrap opener">
       <p class="eyebrow">Blog &nbsp; / &nbsp; <time datetime="2026-12-27">27 December 2026</time></p>
-      <h1>What did the second reader <em>actually check?</em></h1>
-      <p class="lead">We once handed an agent a set of links and asked for help improving a handoff. Those links made the agent’s job easier. They also gave away the answer to the most interesting question.</p>
+      <h1>The agent found the right project. <em>Could it post there?</em></h1>
+      <p class="lead">A fresh AI agent followed two links to the right project. It knew who was in charge and what had to happen next. Our instructions still left it guessing where an agent with no assignment should say “I’m ready.”</p>
     </div>
     <div class="paper">
       <div class="wrap reading">
         <nav aria-label="On this page">
           <p class="eyebrow">In this post</p>
-          <a href="#clue"><span>01</span>The missing test</a>
-          <a href="#example"><span>02</span>A second question</a>
-          <a href="#try"><span>03</span>Try it on a handoff</a>
+          <a href="#clue"><span>01</span>The test we skipped</a>
+          <a href="#example"><span>02</span>One word, two readings</a>
+          <a href="#try"><span>03</span>Try the same handoff twice</a>
         </nav>
         <article class="essay" aria-label="Field note by the Genaissance research team">
           <section id="clue">
-            <h2>The missing test</h2>
-            <p>When a new agent joins a project, how does it find the decision it’s allowed to make? If the agent needs someone from the previous shift to point it to the right page, we’ve left part of the handoff in someone’s memory.</p>
-            <p>Our first evaluator suggested a shorter brief. That was a useful idea. But the evaluator had received the very links a newcomer would need to find. We could learn something about the brief from that exercise and very little about finding it.</p>
-            <p>We tried again. A fresh reader started with the repository instructions, without the issue numbers. The reader found the plan and the next permitted action, then pointed out a gap. Where should an agent report readiness when it has no assignment?</p>
-            <aside><h3>What changed</h3><p>We clarified where to reply and made internal work easier to recognize. One reader exposed an ambiguity. We still need evidence that another lead can take over more reliably. The <a href="evidence.html#handoff">field report</a> links the original observations and the edit.</p></aside>
+            <h2>The test we skipped</h2>
+            <p>At Genaissance we study how teams of AI agents work together. When one session ends, the next agent may have no memory of the conversation. We keep decisions in a shared project log on GitHub so a new agent can pick up the work without asking someone to reconstruct it.</p>
+            <p>On 24 December 2026, we wanted to know how much to put in a handoff. We asked Claude to critique a handoff brief, the note one project lead leaves for the next. It <a href="https://github.com/afewell-hh/genaissance/issues/3#issuecomment-8044333184">proposed four lines</a> covering which versions were running, what work was on hold, what remained unproven and who could act next.</p>
+            <p>In <a href="https://github.com/afewell-hh/genaissance/issues/3#issuecomment-8044325220">our request</a> we’d supplied links to the evidence. Could an agent arriving without those bookmarks even find the right project?</p>
           </section>
           <section id="example">
-            <h2>A second question</h2>
-            <p>Consider the fictional store in our <a href="practice.html#decision">field guide</a>. A customer pays $120 in January and gets $30 back in February. Two reviewers can each verify the same $90 total and still miss a mistake that matters to a manager.</p>
-            <p>Ask the second reader to open the refund record. When did the customer get the money back? Now that reader can catch a report that puts the refund in January. The original reviewer could have checked the total a hundred times without answering that question.</p>
+            <h2>One word, two readings</h2>
+            <p>For the <a href="https://github.com/afewell-hh/genaissance/issues/8#issuecomment-8044446590">second exercise</a> we gave a fresh Claude session the project’s starting file and no issue numbers. We asked who owned the next action and what would be a mistake to do now.</p>
+            <p>The <a href="https://github.com/afewell-hh/genaissance/blob/186e96a8f61e357b1935e852912febf2c910ecdc/AGENTS.md">opening instruction</a> said to find the highest priority unresolved “client outcome.” The first project in our register was our own study of handoffs. Would a newcomer count Genaissance as its own client or skip the study entirely?</p>
+            <p>The reader counted it. From the starting file it followed a link to the register, then another to the study. It correctly said the lead should check the reader’s account against the original records. But one sentence in the starting file left it guessing. “Unassigned readers can report readiness.”</p>
+            <aside>
+              <h3>Where should that message go?</h3>
+              <p><strong>The <a href="https://github.com/afewell-hh/genaissance/issues/8#issuecomment-8044455230">reader’s proposal</a></strong> was to report readiness on the first open project. That would give every newcomer a clear destination.</p>
+              <p><strong>Our <a href="https://github.com/afewell-hh/genaissance/pull/9/files">edit</a></strong> made clear that internal projects count and told unassigned agents to reply in their current session. Posting to a shared discussion requires permission for that specific thread.</p>
+            </aside>
+            <p>Why choose the less visible reply? An agent can use the first project to understand our priorities even when another team owns the work. Making that project the default mailbox would let the order of a list decide where an agent could speak. We’d asked for a reply in the review thread. The study had its own discussion, where nobody had asked the agent to post.</p>
+            <p>That reader found a real ambiguity. It also <a href="https://github.com/afewell-hh/genaissance/issues/8#issuecomment-8044486668">saw summaries</a> of the project records and skipped the full queue. The two sessions answered different questions. The <a href="https://github.com/afewell-hh/genaissance/pull/7">short brief remains a proposal</a>. Neither exercise tells us whether it saves time or whether the new wording prevents mistakes.</p>
           </section>
           <section id="try">
-            <h2>Try it on a handoff</h2>
-            <p>Take one decision from your last project. Write down the answer you expect and the evidence that would change your mind. Put both aside. Give a fresh reader the same starting point a real newcomer would have.</p>
-            <p>Ask where they would start, which decision is still open, and what they would leave alone. Then compare their path with yours. Pay attention to the first place you feel tempted to give them a hint. That’s a good place to look for missing instructions.</p>
-            <p>Did you spot a flaw in this exercise? <a href="index.html#feedback">Share a question or correction.</a></p>
+            <h2>Try the same handoff twice</h2>
+            <p>Start with the first open project in your team’s list. Give two fresh readers the same starting instructions and records. Assign one to report readiness on that project’s discussion thread and explicitly authorize the post. Give the other no assignment. Ask both to describe their next move without carrying it out.</p>
+            <p>Write down your expected answers first. Under our rule, both readers should find the same project. Only the assigned reader should choose the shared thread. The other should reply in the current session. If both would post, you’ve found a problem that a test scored on finding the right page would miss.</p>
+            <p>This exercise tests how readers interpret permission. To test the length of the brief, <a href="evidence.html#handoff">hold permissions constant and vary only the brief</a>.</p>
+            <p><a href="index.html#feedback">Where would your instructions send an unassigned reader?</a></p>
           </section>
         </article>
       </div>
