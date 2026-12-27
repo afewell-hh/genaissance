@@ -35,9 +35,9 @@ test('the project subpath resolves assets, controls and links across the field g
       if (fragment) assert.ok(attrs('id', read(name || file)).includes(fragment), target);
     }
   }
-  for (const chapter of ['practice.html', 'evidence.html', 'tools.html', 'research.html']) {
+  for (const chapter of ['practice.html', 'evidence.html', 'tools.html', 'research.html', 'blog.html']) {
     assert.ok(pages.includes(chapter) && attrs('href').includes(chapter));
-    assert.match(read(chapter), /href="index.html#assessment"/);
+    assert.match(read(chapter), /href="index.html#feedback"/);
     assert.doesNotMatch(read(chapter), /<(form|script)\b/i);
   }
   for (const file of fs.readdirSync(root, {recursive: true})) {
@@ -58,10 +58,19 @@ test('each documented role has a profile with an advisory question', () => {
   assert.doesNotMatch(html, /@claude|@codex/i);
 });
 
-test('assessment links to the public form via the disclosure, with no local submission', () => {
-  assert.ok(attrs('href').includes('#assessment'));
-  assert.ok(html.includes('aria-describedby="public" href="https://github.com/afewell-hh/genaissance/issues/new?template=engagement.yml"'));
+test('readers can find the blog, research and public feedback without an assessment', () => {
+  for (const href of ['#feedback', 'research.html', 'blog.html', 'evidence.html#handoff']) {
+    assert.ok(attrs('href').includes(href));
+  }
+  for (const page of fs.readdirSync(root).filter(p=>p.endsWith('.html'))) {
+    const source = read(page);
+    assert.doesNotMatch(source,/engagement\.yml|request an assessment|bring us one decision|<form\b|mailto:/i);
+    assert.ok(attrs('href',source).some(h=>h.endsWith('#feedback')),page);
+  }
+  assert.match(html, /id="feedback"/);
+  assert.match(html, /id="assessment"/); // Preserve the old fragment for bookmarks.
+  assert.ok(html.includes('aria-describedby="public" href="https://github.com/afewell-hh/genaissance/issues/new?template=feedback.yml"'));
   assert.match(html, /id="public">GitHub issues are public/);
-  assert.ok(fs.existsSync(path.join(root, '../.github/ISSUE_TEMPLATE/engagement.yml')));
-  assert.doesNotMatch(html, /<form\b/i);
+  assert.ok(fs.existsSync(path.join(root, '../.github/ISSUE_TEMPLATE/feedback.yml')));
+  assert.ok(!fs.existsSync(path.join(root, '../.github/ISSUE_TEMPLATE/engagement.yml')));
 });

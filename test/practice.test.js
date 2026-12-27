@@ -74,7 +74,8 @@ test('UTC due dates, absent or impossible dates and quiet weeks', () => {
 });
 test('form choices match the label vocabulary and setup has no API fallback', () => {
   const form=fs.readFileSync('.github/ISSUE_TEMPLATE/work.yml','utf8');
-  for(const value of [...labels.type,...labels.area]) assert.ok(form.includes(' - '+value+'\n'));
+  assert.doesNotMatch(form,/^ +- engagement$/m);
+  for(const value of [...labels.type.filter(t=>t!=='engagement'),...labels.area]) assert.ok(form.includes(' - '+value+'\n'));
   const workflow=fs.readFileSync('.github/workflows/specialist.yml','utf8');
   assert.doesNotMatch(workflow,/ANTHROPIC_API_KEY|pull_request_target|contents: write/);
   assert.match(workflow,/github.run_attempt == 1/);
@@ -94,12 +95,19 @@ test('the installed Claude workflow leaves ordinary issues to the specialist sel
   assert.equal(route(comment('@claude role:evaluator\nCheck the evidence')).role, 'evaluator');
 });
 
-test('an assessment accepts a public target or a withheld one without granting work', () => {
-  const form = fs.readFileSync('.github/ISSUE_TEMPLATE/engagement.yml', 'utf8');
-  const target = form.split('  - type: ').find(block => block.includes('id: target\n'));
-  assert.match(target, /label: Repository or project/);
-  assert.doesNotMatch(target, /required: true/);
-  assert.match(form, /issue is public/i);
+test('public feedback is a passive finding with one required response', () => {
+  const form = fs.readFileSync('.github/ISSUE_TEMPLATE/feedback.yml', 'utf8');
+  assert.match(form, /issues are public/i);
+  assert.equal(form.match(/required: true/g)?.length,1);
+  assert.doesNotMatch(form, /@claude|@codex|assignees:|type:engagement/);
+  const labels = JSON.parse(form.match(/^labels: (.+)$/m)[1]).map(name=>({name}));
+  assert.deepEqual(labels.map(l=>l.name),['type:finding','area:practice','state:intake']);
+  const item={labels,body:'### Your feedback\nI spotted an error.\n### Work type\nengagement'};
+  assert.deepEqual(intake(item),[]);
+  assert.equal(route({action:'opened',issue:item}),null);
+});
+
+test('existing owner-selected engagement records still work with or without a public target', () => {
   const before = '### Work type\nengagement\n### Primary area\nresearch\n';
   const after = '### What would a better week look like?\nFewer revisions\n### Work key\nunknown';
   for (const section of ['', '### Repository or project\n_No response_\n',

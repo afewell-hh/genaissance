@@ -2,6 +2,8 @@
 
 The client should get a better result with less coordination work. Start with a problem the team already recognizes. A project that works well may need only an assessment.
 
+Only the founder selects new engagements. Public feedback is for questions and corrections. It conveys no permission to contact, assess or take on a project.
+
 ## 1 · Establish the baseline
 
 Ask the owner what they last had to explain twice, reverse or verify personally. Walk one recent success and one failure from request to actual use. Read the target's entry points, current plan, open and closed issues, PR reviews, automation, deployed artifacts and incident records within approved access. Compare the stated process with what happened. Record unknowns.

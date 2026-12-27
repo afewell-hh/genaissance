@@ -1,5 +1,5 @@
-name: Work or field observation
-description: Join a project, propose a new one, or record a standalone task or incident.
+name: Internal project work
+description: For maintainers coordinating existing work. Use Reader feedback for questions and corrections.
 title: "[intake] "
 body:
   - type: markdown
@@ -11,7 +11,6 @@ body:
     attributes:
       label: Work type
       options:
-        - engagement
         - experiment
         - finding
         - incident
