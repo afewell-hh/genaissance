@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0e0c">
-  <title>The agent found the right project. Could it post there? — Genaissance blog</title>
-  <meta name="description" content="How a test of an AI project handoff exposed a missing instruction, and why we chose a different place to reply.">
+  <title>When is an AI agent allowed to post a public update? — Genaissance blog</title>
+  <meta name="description" content="An AI agent spotted a gap in our project instructions at Genaissance. See how we clarified permission to post on GitHub and try a two-case exercise.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="guide.css">
@@ -24,9 +24,9 @@
   </header>
   <main id="main">
     <div class="wrap opener">
-      <p class="eyebrow">Blog &nbsp; / &nbsp; <time datetime="2026-12-27">27 December 2026</time></p>
-      <h1>The agent found the right project. <em>Could it post there?</em></h1>
-      <p class="lead">An AI agent finishes reading the project notes. It’s ready for an assignment. Should it tell the person who opened the session, or announce itself on the project’s public discussion thread? Our instructions left the destination unspecified. A guess could turn a routine update into a public statement.</p>
+      <p class="eyebrow">Field note 01 &nbsp; / &nbsp; <time datetime="2026-12-27">27 December 2026</time></p>
+      <h1>When is an AI agent allowed to <em>post a public update?</em></h1>
+      <p class="lead">At Genaissance, we study how AI agents work together, starting with our own research team. In a test of our handoff instructions, a new agent spotted a gap. We’d explained how to find the right project. But where should an agent report for work, in the current chat or on the project’s public GitHub thread?</p>
     </div>
     <div class="paper">
       <div class="wrap reading">
@@ -39,7 +39,7 @@
         <article class="essay" aria-label="Field note by the Genaissance research team">
           <section id="clue">
             <h2>Two links to the right project</h2>
-            <p>At Genaissance we study how teams of AI agents work together. When one session ends, the next agent may have no memory of the conversation. We keep a list of active projects on GitHub and call it the register. Each entry links to a discussion where the team records decisions and who can act on them.</p>
+            <p>Our AI agents plan research, check evidence and review each other’s work. When one agent hands a project to another, the new agent may have no record of the previous conversation. To make those handoffs possible, we keep a list of active projects on GitHub. We call it the register. Each entry links to a discussion where the team records decisions and who can act on them.</p>
             <p>On 24 December 2026 we wanted to know whether a newcomer could find the next decision. In an <a href="https://github.com/afewell-hh/genaissance/issues/3#issuecomment-8044325220">earlier review</a> we’d given the agent direct links to the evidence. We still had to test whether it could find its own way.</p>
             <p>We asked a fresh Claude session to <a href="https://github.com/afewell-hh/genaissance/issues/8#issuecomment-8044446590">start with our entry instructions</a>. We supplied no issue numbers. The agent read the project files and followed two links, first to the list and then to our internal study of project handoffs. It correctly identified the next step. The lead had to check the agent’s account against the original records.</p>
             <p>Had we scored the exercise on finding the right project, we could have stopped there. We’d also asked the agent to flag the first ambiguity it encountered.</p>
