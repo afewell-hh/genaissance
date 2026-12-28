@@ -13,6 +13,8 @@ The local lead owns the plan, triage, grants and verification. Start with one pe
 | reviewer | Original acceptance inputs, then identified candidate | Expected result, evidence inspected, defect or uncertainty |
 | editor | Fresh-session entry point | First ambiguity blocking the next decision |
 
+For a blog assignment, the editor starts from the article as a new reader. Use the [first reader prompt](../site.md#first-reader-prompt) in a fresh session. Record the verdict before inspecting the rationale. Code review, link checks and factual review answer different questions.
+
 ## Local session
 
 Read the matching [contract](roles.json) and the assignment. Use one role at a time. Local implementers require a separate recorded writer grant. A role prompt alone conveys no file permission. A session cannot independently review its own work.
