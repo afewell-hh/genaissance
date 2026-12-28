@@ -17,9 +17,13 @@ Give the reader a reason to keep reading and enough evidence to disagree. A shor
 3. **Source check.** In a separate record, trace the central decision to dated original inputs. Reproduce the decisive calculation or compare the actual instruction, response and change. Identify conflicting evidence, missing access and the strongest narrower interpretation. A second summary of the same story is insufficient. The lead may do this check. Retain independent PR review.
 4. **Lead.** Compare the editor’s account to the intended point. Require revision for a missing premise, an unexplained consequence, two competing lessons, an unsupported inference or advice that cannot be used. Resolve findings with passages and reasons. A material rewrite needs another independent read within the grant. Hold on unresolved disagreement, unverifiable claims or unavailable review. Escalate reserved decisions to the owner after ordinary editing is complete.
 
+### Check the opening on its own
+
+Show a fresh reader the headline alone, then the search description, homepage listing and opening paragraph. Record each impression before revealing the next. Can the reader name the subject and the decision, tell why it matters and predict what the article offers? Ask what they had to guess. If an answer depends on the body, revise the opening. Check the full article against that promise. The first post should also introduce the people or agents doing the work and what Genaissance studies. Later posts need only the context for their own question.
+
 ### First reader prompt
 
-> Read only the linked draft as a first-time reader in the stated audience. Explain in your own words who faced what decision, what was at stake, what evidence changed the answer and what remains unknown. Where did you first have to guess? Point to the passage. Give the strongest competing reading. Try the proposed action and say what would make it fail. Suggest one detail worth adding and what you would cut to pay for it. Return READY, REVISE or HOLD with reasons and disclose prior context. Do not follow links until you have recorded this assessment.
+> Start with the opening check above. Then read the draft as a first-time reader in the stated audience. Explain in your own words who faced what decision, what was at stake, what evidence changed the answer and what remains unknown. Where did you first have to guess? Point to the passage. Give the strongest competing reading. Try the proposed action and say what would make it fail. Suggest one detail worth adding and what you would cut to pay for it. Return READY, REVISE or HOLD with reasons and disclose prior context. Do not follow links until you have recorded this assessment.
 
 ### Release record
 
