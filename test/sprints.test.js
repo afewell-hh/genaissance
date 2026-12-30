@@ -72,3 +72,16 @@ test('incomplete checkpoint still displays an unambiguous deadline, never an amb
   const ambiguous=comment(record.body+'\nReview UTC 2027-01-02');
   assert.equal(check(plan,[ambiguous],current,'2027-01-01').date,undefined);
 });
+
+test('a change to either new review head invalidates its own checkpoint',()=>{
+  const {plans}=require('../scripts/sprints');
+  for(const [repo,id] of [['neocloud-tycoon',16],['neocloud-tycoon-learning',15]]){
+    const team=plans.find(p=>p.repo===repo);
+    assert.ok(team.prs.includes(id));
+    const pins=team.prs.map(n=>'PR '+n+' '+sha+' open').join('\n');
+    const notes=[comment(record.body.replace(pin,pins))];
+    assert.equal(check(team,notes,current).status,'Recorded');
+    const changed=(_,n)=>n===id?{head:{sha:'b'.repeat(40)},state:'open'}:current();
+    assert.equal(check(team,notes,changed).status,'PR changed');
+  }
+});
