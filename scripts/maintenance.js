@@ -24,7 +24,8 @@ const profiles = new Map([
   [21, ['hnp-sprint-practice', 'Local team decides', 'verify']],
   [24, ['neocloud-economics', 'Public evidence only', 'screen']],
   [26, ['agent-led-maintenance', 'Internal pilot', 'assess']],
-  [32, ['hoss-appliance-delivery', 'HOSS lead decides', 'verify']]
+  [32, ['hoss-appliance-delivery', 'HOSS lead decides', 'verify']],
+  [45, ['northstar-teaching', 'Fictional previews only', 'screen']]
 ]);
 function field(body, name) {
   const hits = body.split(/^### +/m).slice(1).map(v => v.split(/\r?\n/))

@@ -102,3 +102,17 @@ test('HOSS has a separate local owner, cannot inherit another study or change th
   const snap = entries => audit(entries,plan(entries,today),today);
   assert.equal(snap([...issues,hoss]),snap(issues));
 });
+
+test('Northstar screens fictional previews only under its own issue and key', () => {
+  const key = 'northstar-teaching';
+  const candidate = item(45,key);
+  candidate.body = candidate.body.replace(today,'2027-01-06');
+  const [row] = view(candidate);
+  assert.equal(row.mode,'Fictional previews only');
+  assert.equal(row.task,'screen');
+  assert.equal(row.when,'2027-01-06');
+  assert.equal(row.status,'Planned');
+  assert.equal(view(item(45,'wrong-key'))[0].when,'Hold');
+  assert.equal(view(item(46,key))[0].when,'Hold');
+  assert.match(view(item(45,key,'','blocked'))[0].action,/permission/);
+});

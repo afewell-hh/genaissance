@@ -8,6 +8,7 @@ The [register](https://github.com/afewell-hh/genaissance/issues/1) lists active 
 
 | Study | Research question | Evidence log |
 | --- | --- | --- |
+| [Northstar teaching](studies/northstar-teaching.md) | Can an operator decide when to leave a cable alone on an unfamiliar host? | [#45](https://github.com/afewell-hh/genaissance/issues/45) |
 | [Agent-led maintenance](studies/agent-led-maintenance.md) | Can a practice detect neglected work and improve without taking decisions away from its owners? | [#26](https://github.com/afewell-hh/genaissance/issues/26) |
 | [HOSS appliance](studies/hoss-appliance-delivery.md) | Does the next assignment resolve an operator acceptance question? | [#32](https://github.com/afewell-hh/genaissance/issues/32) |
 | [Hedgehog NetBox Plugin](studies/hnp-sprint-practice.md) | Can a reviewer predict an output independently before reading the writer's answer? | [#21](https://github.com/afewell-hh/genaissance/issues/21) |
