@@ -1,6 +1,6 @@
 # Northstar specialist follow-up
 
-The coordinator uses [the Actions summary](https://github.com/afewell-hh/genaissance/actions/workflows/returns.yml) to see the latest owner request on seven public threads. The report runs daily, on demand and on relevant local issue comments, including edits. GitHub does not forward the other repositories’ comment events here. Run `node scripts/returns.js` with a signed-in GitHub CLI for an immediate check. The script reads public comments, prints no comment text, and never assigns, retries or changes work.
+The coordinator uses [the Actions summary](https://github.com/afewell-hh/genaissance/actions/workflows/returns.yml) to see the latest owner request on the [public thread roster](../scripts/returns.js). The report runs daily, on demand and on local #47 and #48 issue comments, including edits. GitHub does not forward the other repositories’ comment events here. Run `node scripts/returns.js` with a signed-in GitHub CLI for an immediate check. The script checks 17 public threads and seven PRs. It reports dates and record links without reproducing free text. It never assigns, retries or changes work. Check the five [sprint decisions](sprint-coordination.md) separately from reply status. A decision can be recorded even when a specialist request failed and still needs inspection.
 
 ## Reading the report
 
