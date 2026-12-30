@@ -5,12 +5,15 @@ const {execFileSync} = require('node:child_process');
 // Only public threads approved for Northstar. No owner or route comes from a comment.
 const threads = [
   ['neocloud-tycoon',9,'Tycoon lead','Reconcile the campaign branch'],
+  ['neocloud-tycoon-learning',2,'Studio lead','Check the rehearsal separately from study attempts'],
   ['neocloud-tycoon-learning',8,'Studio lead','Review the four-minute handover'],
   ['hh-netbox-plugin',828,'HNP proof custodian','Verify original archive before generation'],
+  ['hh-netbox-plugin',829,'HNP lead','Verify the parent types and the regression run'],
   ['hh-learn',561,'Learn lead','Keep listing unpublished'],
   ['hh-learn',566,'Learn lead','Keep live runs opt-in'],
   ['genaissance',47,'Research fellow','No formal attempts'],
-  ['genaissance',48,'Coordinator','Check ambiguous handoffs']
+  ['genaissance',48,'Coordinator','Check ambiguous handoffs'],
+  ['genaissance',50,'Coordinator','Review missed replies across requests']
 ].map(([repo,issue,owner,dependency])=>({repo,issue,owner,dependency}));
 
 const isOwner = c=>c.user?.login==='afewell-hh' && c.user.type==='User';
@@ -18,24 +21,40 @@ const isBot = c=>c.user?.login==='claude[bot]' && c.user.type==='Bot';
 const request = c=>isOwner(c) && /^@claude\s/i.test(c.body);
 function inspect(task,comments){
   const list=[...new Map(comments.map(c=>[c.id,c])).values()].sort((a,b)=>a.id-b.id);
-  const last=list.filter(request).at(-1);
+  const requests=list.filter(request);
+  const last=requests.at(-1);
   if(!last) return {status:'No request'};
-  const result=(status,reply)=>({status,request:last.id,reply:reply?.id});
-  const replies=list.filter(c=>isBot(c) && c.id>last.id);
-  if(last.updated_at!==last.created_at || replies.length>1)return result('Inspect thread');
-  if(!replies.length)return result('Requested');
-  const candidate=replies[0];
-  if(candidate.body.startsWith('Claude Code is working'))return result('In progress',candidate);
-  // The public run metadata does not identify the triggering comment. A job link
-  // can flag an answer for inspection but cannot prove the pairing.
+  const result=(status,reply,pending=[])=>({status,request:last.id,reply:reply?.id,pending});
+  const replies=list.filter(c=>isBot(c) && c.id>requests[0].id);
+  const recent=replies.filter(c=>c.id>last.id);
+  const candidate=recent.length===1?recent[0]:undefined;
   const run='https://github.com/afewell-hh/'+task.repo+'/actions/runs/';
-  if(!candidate.body.startsWith('**Claude finished ') || !candidate.body.includes(run))
-    return result('Inspect thread',candidate);
-  const marker='Reviewed request '+last.id+' reply '+candidate.id;
-  const seen=list.some(c=>isOwner(c) && c.id>candidate.id &&
-    Date.parse(c.created_at)>Date.parse(candidate.updated_at) &&
-    c.body.split(/\r?\n/)[0]===marker && c.body.slice(marker.length).trim().length>0);
-  return result(seen?'Acknowledged':'Check reply',candidate);
+  const finished=c=>c.body.startsWith('**Claude finished ') && c.body.includes(run);
+  // Only a lead's exact receipt links two comments. Arrival order cannot do so.
+  const reviewed=new Map();
+  for(const c of list.filter(isOwner)){
+    const match=/^Reviewed request (\d+) reply (\d+)\r?\n([\s\S]+)$/.exec(c.body);
+    if(!match || !match[3].trim()) continue;
+    const req=requests.find(r=>String(r.id)===match[1]);
+    const reply=replies.find(r=>String(r.id)===match[2]);
+    if(!req || !reply || !finished(reply) || req.updated_at!==req.created_at ||
+       req.id>=reply.id || reply.id>=c.id ||
+       !(Date.parse(c.created_at)>Date.parse(reply.updated_at))) continue;
+    if(!reviewed.has(reply.id)) reviewed.set(reply.id,new Set());
+    reviewed.get(reply.id).add(req.id);
+  }
+  const pending=replies.filter(c=>reviewed.get(c.id)?.size!==1).map(c=>c.id);
+  const acknowledged=recent.some(c=>reviewed.get(c.id)?.has(last.id));
+  if(last.updated_at!==last.created_at || pending.some(id=>id<last.id))
+    return result('Inspect thread',candidate,pending);
+  if(!recent.length)return result('Requested');
+  if(!pending.length && acknowledged)return result('Acknowledged',candidate);
+  if(!candidate || reviewed.has(candidate.id))return result('Inspect thread',undefined,pending);
+  if(candidate.body.startsWith('Claude Code is working'))return result('In progress',candidate);
+  const previous=requests.at(-2);
+  const overlap=previous && !replies.some(c=>c.id<last.id && c.id>previous.id);
+  if(!finished(candidate)||overlap)return result('Inspect thread',candidate);
+  return result('Check reply',candidate);
 }
 
 function read({repo,issue}){
@@ -46,7 +65,7 @@ function read({repo,issue}){
 }
 function render(tasks,fetchComments){
   const rows=['## Northstar specialist follow-up','',
-    'Latest owner request per monitored thread. Acknowledgment records lead inspection only. Approval, completion and research eligibility require separate evidence.','',
+    'Latest owner request and outstanding bot comments per thread. Links alone cannot establish which request a reply answers. Acknowledgment records lead inspection only. Approval, completion and research eligibility require separate evidence.','',
     '| Thread | Status | Evidence | Next owner | Check |',
     '| --- | --- | --- | --- | --- |'];
   for(const task of tasks){
@@ -55,7 +74,8 @@ function render(tasks,fetchComments){
     catch { data={status:'Unavailable'}; }
     const url='https://github.com/afewell-hh/'+task.repo+'/issues/'+task.issue;
     const link=(label,id)=>id?'['+label+']('+url+'#issuecomment-'+id+')':'';
-    const evidence=[link('request',data.request),link('reply',data.reply)].filter(Boolean).join(' · ');
+    const evidence=[link('request',data.request),link('reply',data.reply),
+      ...(data.pending||[]).filter(id=>id!==data.reply).map(id=>link('inspect '+id,id))].filter(Boolean).join(' · ');
     rows.push('| ['+task.repo+' #'+task.issue+']('+url+') | '+data.status+' | '+(evidence||'—')+
       ' | '+task.owner+' | '+task.dependency+' |');
   }
@@ -67,4 +87,4 @@ if(require.main===module){
   else process.stdout.write(text);
   if(text.includes('| Unavailable |')) process.exitCode=1;
 }
-module.exports={inspect,render};
+module.exports={threads,inspect,render};
