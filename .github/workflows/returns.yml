@@ -1,0 +1,34 @@
+name: Northstar specialist follow-up
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 10 * * *'
+  issue_comment:
+    types: [created, edited]
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  report:
+    if: >-
+      github.repository == 'afewell-hh/genaissance' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'issue_comment' ||
+       (!github.event.issue.pull_request &&
+        (github.event.issue.number == 47 || github.event.issue.number == 48) &&
+        (github.event.comment.user.login == 'claude[bot]' || github.actor == github.repository_owner)))
+    concurrency:
+      group: northstar-returns
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Read public threads and show the next owners
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/returns.js
