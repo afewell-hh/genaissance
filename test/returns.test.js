@@ -32,7 +32,7 @@ test('new requests, overlapping responses and duplicate events stay distinct',()
   assert.equal(state(req,answer,ack,later),'Requested');
   assert.equal(state(req,answer,answer,ack),'Acknowledged');
   assert.equal(state(req,answer,comment(3,answer.body,true)),'Inspect thread');
-  assert.equal(state(req,later,comment(6,answer.body,true),comment(7,'Reviewed request 1 reply 6')),'Check reply');
+  assert.equal(state(req,later,comment(6,answer.body,true),comment(7,'Reviewed request 1 reply 6')),'Inspect thread');
 });
 test('missing or partial evidence stays visible without echoing comments',()=>{
   assert.equal(state(),'No request');
@@ -44,4 +44,38 @@ test('missing or partial evidence stays visible without echoing comments',()=>{
   assert.match(out,/Check reply/);
   assert.doesNotMatch(out,/PRIVATE|Please check|Review notes/);
   assert.match(out,/issues\/49#issuecomment-2/);
+});
+
+test('another request cannot bury a prior reply, even when the latest was acknowledged',()=>{
+  const second=comment(5,req.body), later=comment(6,answer.body,true);
+  const receipt=comment(7,'Reviewed request 5 reply 6\nChecked the new case.');
+  const earlier=inspect(task,[req,working,second]);
+  assert.equal(earlier.status,'Inspect thread');
+  assert.deepEqual(earlier.pending,[2]);
+  const items=[req,answer,second,later,receipt];
+  assert.equal(state(...items),'Inspect thread');
+  assert.equal(state(...items,ack),'Acknowledged');
+  assert.equal(state(...items,ack,{...answer,updated_at:receipt.created_at}),'Inspect thread');
+  const out=render([task],()=>items);
+  for(const id of [2,5,6]) assert.match(out,new RegExp('#issuecomment-'+id+'\\b'));
+});
+
+test('overlap and multiple replies surface all candidates without guessing the pairing',()=>{
+  const overlap=comment(2,req.body), late=comment(3,answer.body,true);
+  assert.equal(state(req,overlap,late),'Inspect thread');
+  assert.equal(state(req,overlap,late,comment(4,'Reviewed request 1 reply 3\nLate answer.')),'Inspect thread');
+  const multiple=inspect(task,[req,answer,late]);
+  assert.deepEqual(multiple.pending,[2,3]);
+  assert.equal(multiple.reply,undefined);
+  assert.equal(state(req,answer,late,ack,comment(5,'Reviewed request 1 reply 3\nSecond response.')),'Acknowledged');
+  assert.equal(state(req,answer,comment(4,'Reviewed request 1 reply 2\n   ')),'Check reply');
+});
+
+test('the expanded public roster includes the bug separately from the assembly',()=>{
+  const {threads}=require('../scripts/returns');
+  assert.deepEqual(threads.map(t=>t.repo+'/'+t.issue).sort(),[
+    'genaissance/47','genaissance/48','genaissance/50','hh-learn/561','hh-learn/566',
+    'hh-netbox-plugin/828','hh-netbox-plugin/829','neocloud-tycoon-learning/2',
+    'neocloud-tycoon-learning/8','neocloud-tycoon/9'
+  ]);
 });
