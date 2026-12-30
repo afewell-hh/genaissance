@@ -48,3 +48,9 @@ The [reviewed-in-code roster](../scripts/sprints.js) fixes the public issues, PR
 - **Unavailable** means a read failed. Inspect the run and sources directly. The report exits nonzero on an unavailable read. It cannot detect every deletion, a change only to a PR base or review, private activity, an unlisted issue or a changed deployment. Never infer approval from silence.
 
 At the next review, ask a fresh reader to recover each next owner, hold and allowed action from #1. Compare against the dated source records. Count missed restrictions, wrong owners, guesses, false alarms and time spent. If the check increases work without catching consequential omissions, revert the pilot while retaining the issue history. Keep the strategy experiment and research protocol separate.
+
+## Executive review for the operator pilot
+
+Use the [operator decision brief](../research/operator-decisions.md) for this pilot. The repo lead names the decision, simpler alternative, author, evidence budget and stop condition. Finance derives an answer from obligations before seeing a proposed view. Operations checks physical feasibility. A model reviewer challenges causality and information dates. Rotate a challenger to find an omitted input or a cheaper approach. A fresh reviewer checks a pass, failure and misleading near-pass on the exact revision. Record which checks were independent and what remains unknown.
+
+The coordinator resolves dependencies and records the strongest dissent, disposition, next owner, due date and reversal condition in the existing sprint record. Recheck changed evidence before advancing. Escalate material scope, external commitments, spending and release decisions to the sponsor. Track review effort, missed errors and unnecessary holds alongside outcomes. Retire steps that add cost without improving decisions. This pilot changes no permissions or schedules.
