@@ -4,8 +4,8 @@ const {execFileSync}=require('node:child_process');
 // Reviewed public scope only. No route, authority or action comes from issue text.
 const plans=[
   {repo:'genaissance',issue:53,prs:[],owner:'Coordinator'},
-  {repo:'neocloud-tycoon',issue:14,prs:[3,10,12],owner:'Tycoon lead'},
-  {repo:'neocloud-tycoon-learning',issue:13,prs:[7,10,12],owner:'Studio lead'},
+  {repo:'neocloud-tycoon',issue:14,prs:[3,10,12,16],owner:'Tycoon lead'},
+  {repo:'neocloud-tycoon-learning',issue:13,prs:[7,10,12,15],owner:'Studio lead'},
   {repo:'hh-learn',issue:561,prs:[],owner:'Learn lead'},
   {repo:'hh-netbox-plugin',issue:828,prs:[830],owner:'Teaching coordinator'}
 ];
