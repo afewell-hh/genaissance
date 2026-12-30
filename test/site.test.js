@@ -29,7 +29,8 @@ test('the project subpath resolves assets, controls and links across the field g
       ...[...source.matchAll(/url\("([^"]+)"\)/g)].map(match => match[1])];
     for (const target of targets) {
       if (allowedSources.has(target) || /^https:\/\/github\.com\/afewell-hh\/(genaissance|bounded-agent-workflow)(\/|$)/.test(target)) continue;
-      const [name, fragment] = target.split('#');
+      const [relative, fragment] = target.split('#');
+      const name = relative.endsWith('/') ? relative + 'index.html' : relative;
       const asset = path.resolve(root, name || file);
       assert.ok(asset.startsWith(root + path.sep) && fs.statSync(asset).isFile(), target);
       if (fragment) assert.ok(attrs('id', read(name || file)).includes(fragment), target);
@@ -73,4 +74,21 @@ test('readers can find the blog, research and public feedback without an assessm
   assert.match(html, /id="public">GitHub issues are public/);
   assert.ok(fs.existsSync(path.join(root, '../.github/ISSUE_TEMPLATE/feedback.yml')));
   assert.ok(!fs.existsSync(path.join(root, '../.github/ISSUE_TEMPLATE/engagement.yml')));
+});
+
+test('Geniverse publishes one self-contained atlas with public feedback and stable exhibit links', () => {
+  assert.ok(attrs('href').includes('geniverse/'));
+  assert.deepEqual(fs.readdirSync(path.join(root, 'geniverse')), ['index.html']);
+  const atlas = read('geniverse/index.html');
+  assert.match(atlas, /rel="canonical" href="https:\/\/genaissance.ai\/geniverse\/"/);
+  assert.match(atlas, /href="https:\/\/genaissance.ai\/#feedback"/);
+  assert.doesNotMatch(atlas, /<script[^>]*\bsrc=|github\.com\/afewell-hh\/geniverse\b|file:\/\/|\/Users\//i);
+  const ids = attrs('id', atlas);
+  assert.equal(ids.length, new Set(ids).size);
+  for (const dest of attrs('href', atlas).filter(h => h.startsWith('#'))) {
+    assert.ok(ids.includes(dest.slice(1)), dest);
+  }
+  for (const exhibit of ['power', 'hardware', 'demand', 'capital', 'inference']) {
+    assert.ok(ids.includes(exhibit) && attrs('href', atlas).includes('#' + exhibit));
+  }
 });
