@@ -4,6 +4,13 @@ const {execFileSync} = require('node:child_process');
 
 // Only public threads approved for Northstar. No owner or route comes from a comment.
 const threads = [
+  ['neocloud-tycoon',11,'Tycoon lead','Verify eligibility separately from previews'],
+  ['neocloud-tycoon',13,'CEO lead','Keep practice separate from account history'],
+  ['neocloud-tycoon',14,'Tycoon lead','Check the sprint decision'],
+  ['neocloud-tycoon-learning',9,'Studio lead','Verify the ordered path'],
+  ['neocloud-tycoon-learning',11,'Studio lead','Check isolation evidence'],
+  ['neocloud-tycoon-learning',13,'Studio lead','Check the sprint decision'],
+  ['genaissance',53,'Coordinator','Check team dispositions and holds'],
   ['neocloud-tycoon',9,'Tycoon lead','Reconcile the campaign branch'],
   ['neocloud-tycoon-learning',2,'Studio lead','Check the rehearsal separately from study attempts'],
   ['neocloud-tycoon-learning',8,'Studio lead','Review the four-minute handover'],
@@ -60,7 +67,7 @@ function inspect(task,comments){
 function read({repo,issue}){
   const pages=execFileSync('gh',['api','--paginate','--slurp',
     'repos/afewell-hh/'+repo+'/issues/'+issue+'/comments?per_page=100'],
-    {encoding:'utf8',timeout:25000,maxBuffer:8*1024*1024,stdio:['ignore','pipe','pipe']});
+    {encoding:'utf8',timeout:9000,maxBuffer:8*1024*1024,stdio:['ignore','pipe','pipe']});
   return JSON.parse(pages).flat();
 }
 function render(tasks,fetchComments){
@@ -81,10 +88,25 @@ function render(tasks,fetchComments){
   }
   return rows.join('\n')+'\n';
 }
+function cached(fetch){
+  const cache=new Map();
+  return task=>{
+    const key=task.repo+'/'+task.issue;
+    if(!cache.has(key)){
+      try{cache.set(key,fetch(task));}
+      catch{cache.set(key,null);}
+    }
+    const data=cache.get(key);
+    if(!data)throw Error('Unavailable');
+    return data;
+  };
+}
 if(require.main===module){
-  const text=render(threads,read);
+  const {plans,report}=require('./sprints');
+  const comments=cached(read);
+  const text=report(plans,comments)+'\n'+render(threads,comments);
   if(process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,text);
   else process.stdout.write(text);
   if(text.includes('| Unavailable |')) process.exitCode=1;
 }
-module.exports={threads,inspect,render};
+module.exports={threads,inspect,render,cached};

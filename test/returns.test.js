@@ -74,8 +74,9 @@ test('overlap and multiple replies surface all candidates without guessing the p
 test('the expanded public roster includes the bug separately from the assembly',()=>{
   const {threads}=require('../scripts/returns');
   assert.deepEqual(threads.map(t=>t.repo+'/'+t.issue).sort(),[
-    'genaissance/47','genaissance/48','genaissance/50','hh-learn/561','hh-learn/566',
-    'hh-netbox-plugin/828','hh-netbox-plugin/829','neocloud-tycoon-learning/2',
-    'neocloud-tycoon-learning/8','neocloud-tycoon/9'
+    'genaissance/47','genaissance/48','genaissance/50','genaissance/53','hh-learn/561','hh-learn/566',
+    'hh-netbox-plugin/828','hh-netbox-plugin/829',
+    'neocloud-tycoon-learning/11','neocloud-tycoon-learning/13','neocloud-tycoon-learning/2','neocloud-tycoon-learning/8',
+    'neocloud-tycoon-learning/9','neocloud-tycoon/11','neocloud-tycoon/13','neocloud-tycoon/14','neocloud-tycoon/9'
   ]);
 });
