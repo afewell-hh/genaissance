@@ -64,3 +64,11 @@ test('shared read caches failures and successes once per repo and issue',()=>{
   }
   assert.equal(calls,2);
 });
+test('incomplete checkpoint still displays an unambiguous deadline, never an ambiguous one',()=>{
+  for(const body of [record.body.replace(pin,''),record.body.replace('Decision hold','')]){
+    const text=report([plan],()=>[comment(body)],current,'2027-01-01');
+    assert.match(text,/2026-12-31 · Overdue \| Inspect record/);
+  }
+  const ambiguous=comment(record.body+'\nReview UTC 2027-01-02');
+  assert.equal(check(plan,[ambiguous],current,'2027-01-01').date,undefined);
+});

@@ -19,9 +19,10 @@ function check(plan,items,readPR,today){
   const invalid={status:'Inspect record',id:note.id};
   const dates=lines.filter(s=>s.startsWith('Review UTC '));
   const date=dates[0]?.match(/^Review UTC (\d{4}-\d{2}-\d{2})$/)?.[1];
-  if(lines[0]!=='### Sprint checkpoint' || note.created_at!==note.updated_at ||
-    dates.length!==1 || !date || !Number.isFinite(Date.parse(date)) ||
+  if(dates.length!==1 || !date || !Number.isFinite(Date.parse(date)) ||
     new Date(date).toISOString().slice(0,10)!==date)return invalid;
+  invalid.date=date;
+  if(lines[0]!=='### Sprint checkpoint' || note.created_at!==note.updated_at)return invalid;
   for(const key of ['Outcome','Decision','Evidence','Next','Hold']){
     const values=lines.filter(line=>line.startsWith(key+' '));
     if(values.length!==1 || !values[0].slice(key.length).trim())return invalid;
