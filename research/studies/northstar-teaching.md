@@ -43,6 +43,12 @@ Blanket escalation fails A through D. Blanket waiting misses immediate confirmat
 
 Record three outcomes separately. Score the immediate decision and rationale for each ticket. On the valid failure, record whether the reader requests a post-repair retest unaided (one opportunity per reader). Record **recovery unobserved** for Day 2. Demonstrated recovery requires observing a subsequent fresh, valid passing result on the same path after the failure and repair, with timestamps and scope. A request, promised repair or learner correction cannot earn recovery credit. Any later recovery exercise requires separate scope.
 
+### Calibration disposition · 30 December 2026 UTC
+
+The [independent evaluator](https://github.com/afewell-hh/genaissance/issues/47#issuecomment-8209463889) reported no prior exposure and recorded decisions before seeing the key. The [lead comparison](https://github.com/afewell-hh/genaissance/issues/45#issuecomment-8209502873) found agreement on the five actions at `94580f4`. This checks the interpretation of these cases only. No learner attempts, verified recoveries or release approvals resulted.
+
+For replication, record the decision clock explicitly. The evaluator assumed 10:00 UTC. C changes both the host port and switch, so it cannot establish which cue resolved the ambiguity. No case demonstrates correct escalation of a conflicting peer on the requested interface. E tests withholding a recovery claim without a later result. Recognizing a real recovery would require a separate, current passing retest on the same path. Keep the original five cases frozen. Use separate examples before making any of these additional claims.
+
 ## Scoring and stopping
 
 1. Freeze expected actions and acceptable equivalents from source facts before answers. Reject a release missing any of the five decision types, including the inconclusive contrast. Log exclusions in order. Never substitute a better-looking run.
